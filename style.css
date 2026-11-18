@@ -1,0 +1,247 @@
+:root {
+  --bg: #0b1120;
+  --card: #162032;
+  --card-alt: #1e293b;
+  --accent: #f59e0b;
+  --accent-glow: rgba(245, 158, 11, 0.35);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --success: #10b981;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --border: #2d3b52;
+}
+
+* { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app-shell { width: 100%; max-width: 980px; display: grid; gap: 14px; }
+
+header { text-align: center; padding: 8px 0; }
+header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.badge-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.pill {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.pill.live { border-color: var(--success); color: var(--success); }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+input, button {
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+}
+input {
+  background: #0b1120;
+  color: var(--text);
+  flex: 1;
+  min-width: 150px;
+}
+input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+button {
+  background: var(--accent);
+  color: #0b1120;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.1s, opacity 0.15s;
+}
+button:active:not(:disabled) { transform: scale(0.97); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.sec { background: var(--card-alt); color: var(--text); border: 1px solid var(--border); }
+button.info { background: var(--info); color: #fff; }
+button.danger { background: var(--danger); color: #fff; }
+
+.room-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.room-code {
+  font-family: monospace;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: #0b1120;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px dashed var(--accent);
+  user-select: all;
+}
+
+.players-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.player-chip {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #0b1120;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+.dot.off { background: var(--danger); }
+
+.recent-calls { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 4px 0; }
+.ball {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.ball.latest {
+  width: 46px;
+  height: 46px;
+  font-size: 1.2rem;
+  background: var(--accent);
+  color: #0b1120;
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+.ticket {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 5px;
+  background: #0b1120;
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  margin-top: 10px;
+}
+.cell {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-alt);
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: clamp(0.9rem, 2.7vw, 1.25rem);
+  cursor: pointer;
+  user-select: none;
+  transition: 0.15s;
+}
+.cell.empty { background: transparent; cursor: default; }
+.cell.marked {
+  background: var(--success);
+  color: #052e16;
+  box-shadow: inset 0 0 0 2px #bbf7d0;
+  transform: scale(0.94);
+}
+
+.claims-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.claim-btn { background: var(--info); color: #fff; font-size: 0.85rem; padding: 10px 8px; text-align: center; }
+.claim-btn.won { background: var(--success); color: #052e16; cursor: default; }
+
+.board { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 10px; }
+.b-num {
+  text-align: center;
+  padding: 6px 2px;
+  background: #0b1120;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.b-num.called { background: var(--accent); color: #0b1120; font-weight: 800; }
+
+#drawPopup {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 17, 32, 0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(5px);
+}
+#drawPopup.active { display: flex; }
+.popup-card {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 3px solid var(--accent);
+  border-radius: 22px;
+  padding: 28px 32px;
+  text-align: center;
+  max-width: 340px;
+  width: 90%;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.popup-num {
+  font-size: 5.2rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1.05;
+  margin: 8px 0;
+  text-shadow: 0 0 28px var(--accent-glow);
+}
+.popup-lingo { font-size: 1.05rem; font-style: italic; margin-bottom: 10px; }
+
+@keyframes popIn {
+  from { transform: scale(0.55); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.toast {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: #1e293b;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  z-index: 9998;
+  display: none;
+  max-width: 320px;
+}

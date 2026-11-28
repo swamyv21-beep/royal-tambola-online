@@ -1,990 +1,792 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="google-site-verification" content="aFE2QqW6MiMrzI0cv3YnVj39HjHdBHcoKmi05MjVGU0" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2736631684006337" crossorigin="anonymous"></script>
-
-  <title>Digital Tambola (Housie) V24 Ultimate — Live Race, Auto-PIN QR &amp; CSV</title>
-  <meta name="description" content="Play Digital Tambola (Housie / Bingo 90) V24 Ultimate free online. Live Race Bars, Auto-PIN QR, Excel CSV Report, Telugu Host Dialogues, Double Top Prize, Victory Selfie &amp; Mobile-First UI." />
-  <meta name="author" content="Digital Swami" />
-  <meta name="theme-color" content="#0f172a" />
-  <link id="dynamicManifest" rel="manifest" href="" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
-  <style>
-    :root { --bg-grad: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%); --paper: #fdf8eb; --paper-2: #f4ebd4; --paper-border: #d9cbb0; --ink: #1e293b; --muted: #64748b; --blue: #2563eb; --green: #16a34a; --amber: #d97706; --purple: #7c3aed; --card-shadow: 0 10px 26px rgba(0,0,0,0.28); --input-bg: #ffffff; --board-cell-bg: #ffffff; --board-cell-border: #e2d8c3; --ticket-scale: 1; --custom-accent: #d97706; }
-    body[data-theme="dark"], body.dark-mode { --bg-grad: radial-gradient(circle at top, #020617 0%, #090d16 100%); --paper: #162032; --paper-2: #1e293b; --paper-border: #334155; --ink: #f1f5f9; --muted: #94a3b8; --input-bg: #0f172a; --board-cell-bg: #0f172a; --board-cell-border: #334155; }
-    body[data-theme="casino"] { --bg-grad: radial-gradient(circle at top, #064e3b 0%, #022c22 100%); --paper: #064e3b; --paper-2: #065f46; --paper-border: #fbbf24; --ink: #fefce8; --muted: #a7f3d0; --input-bg: #022c22; --board-cell-bg: #022c22; --board-cell-border: #10b981; }
-    body[data-theme="diwali"] { --bg-grad: radial-gradient(circle at top, #4c1d95 0%, #2e1065 100%); --paper: #fff7ed; --paper-2: #ffedd5; --paper-border: #f97316; --ink: #431407; --muted: #9a3412; --input-bg: #ffffff; --board-cell-bg: #ffffff; --board-cell-border: #fdba74; }
-    body[data-theme="cyber"] { --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #09090b 100%); --paper: #09090b; --paper-2: #18181b; --paper-border: #22d3ee; --ink: #ecfeff; --muted: #67e8f9; --input-bg: #18181b; --board-cell-bg: #18181b; --board-cell-border: #0891b2; }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg-grad); color: var(--ink); min-height: 100vh; padding: 8px 8px 52px; transition: background 0.25s, color 0.25s; overflow-x: hidden; }
-    body.silent-flash { animation: screenFlash 0.35s ease; }
-    @keyframes screenFlash { 0%, 100% { box-shadow: none; } 50% { box-shadow: inset 0 0 0 8px #fde047; } }
-    body.touch-locked .lockable-ui { pointer-events: none; opacity: 0.45; }
-    .app-shell { max-width: 1180px; margin: 0 auto; position: relative; z-index: 2; }
-    body.compact-mode .paper-panel { padding: 10px; margin-bottom: 8px; }
-    body.compact-mode .top-header { display: none; }
-    body.tv-mode .current-ball { width: 108px; height: 108px; font-size: 3rem; }
-    body.tv-mode #ticketPanel { display: none; }
-    body.thumb-mode #claimsZone { position: sticky; bottom: 8px; z-index: 40; background: var(--paper); border: 2px solid var(--amber); border-radius: 14px; padding: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
-    .paper-panel { position: relative; background: var(--paper); border: 2px solid var(--paper-border); border-radius: 16px; padding: 12px; margin-bottom: 12px; box-shadow: var(--card-shadow); }
-    .tape { position: absolute; top: -7px; width: 48px; height: 13px; border-radius: 3px; opacity: 0.72; pointer-events: none; }
-    .tape-left { left: 18px; background: #fbbf24; transform: rotate(-4deg); }
-    .tape-right { right: 18px; background: #60a5fa; transform: rotate(3deg); }
-    .watermark { font-family: 'Caveat', cursive; font-size: 0.98rem; color: var(--muted); opacity: 0.75; text-align: right; margin-top: 6px; user-select: none; }
-    h1, h2, h3 { font-family: 'Fredoka', sans-serif; margin: 0 0 7px; }
-    .top-header { text-align: center; color: #f8fafc; margin-bottom: 8px; }
-    .top-header h1 { font-size: clamp(1.25rem, 4vw, 2rem); color: #fde68a; margin-bottom: 2px; }
-    .top-header p { margin: 0; font-size: 0.78rem; color: #cbd5e1; }
-    .live-ticker-wrap { background: #0f172a; color: #fde047; border: 1px solid #334155; border-radius: 10px; padding: 5px 10px; margin-bottom: 8px; overflow: hidden; white-space: nowrap; font-size: 0.78rem; font-weight: 800; }
-    .live-ticker-inner { display: inline-block; padding-left: 100%; animation: tickerScroll 18s linear infinite; }
-    @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-    .top-action-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; background: rgba(15,23,42,0.84); border: 1px solid rgba(148,163,184,0.25); padding: 7px 9px; border-radius: 14px; }
-    .pill-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .btn { border: none; border-radius: 10px; padding: 9px 12px; min-height: 38px; font-weight: 700; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-family: inherit; transition: transform 0.1s; touch-action: manipulation; }
-    .btn:active { transform: scale(0.96); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-sm { padding: 5px 8px; min-height: 30px; font-size: 0.72rem; border-radius: 8px; }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 3px 0 #1e40af; }
-    .btn-success { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; box-shadow: 0 3px 0 #166534; }
-    .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 3px 0 #b45309; }
-    .btn-danger { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; box-shadow: 0 3px 0 #9f1239; }
-    .btn-purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; box-shadow: 0 3px 0 #5b21b6; }
-    .btn-ghost { background: var(--paper-2); color: var(--ink); border: 1px solid var(--paper-border); }
-    .btn-dark { background: #334155; color: #f8fafc; border: 1px solid #475569; }
-    input[type="text"], input[type="password"], input[type="number"], select, textarea { width: 100%; padding: 9px 10px; border-radius: 10px; border: 2px solid var(--paper-border); background: var(--input-bg); color: var(--ink); font-size: 0.88rem; font-weight: 600; outline: none; font-family: inherit; }
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
-    .split-desktop { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 920px) { .split-desktop { grid-template-columns: 1.15fr 0.85fr; align-items: start; } }
-    .field-label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--muted); margin: 5px 0 3px; }
-    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; background: var(--paper-2); border: 1px solid var(--paper-border); color: var(--ink); }
-    .badge-live { background: #dcfce7; color: #166534; border-color: #86efac; }
-    .badge-pot { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-    .badge-tension { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-    body[data-theme="dark"] .badge-live, body[data-theme="casino"] .badge-live { background: #064e3b; color: #6ee7b7; border-color: #059669; }
-    .floating-ball-pill { position: fixed; top: 12px; right: 12px; z-index: 900; background: #0f172a; color: #fde047; border: 2px solid #f59e0b; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; box-shadow: 0 6px 18px rgba(0,0,0,0.45); display: none; align-items: center; gap: 6px; }
-    .floating-ball-pill.show { display: inline-flex; }
-    .status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
-    .called-display { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
-    .ball-cage { width: 40px; height: 40px; border-radius: 50%; border: 3px dashed #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; background: var(--paper-2); }
-    .ball-cage.spinning { animation: cageSpin 0.45s linear infinite; }
-    @keyframes cageSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .current-ball { width: 66px; height: 66px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fde047, #f59e0b 68%, #b45309); color: #1e293b; font-family: 'Fredoka', sans-serif; font-size: 1.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(245,158,11,0.45); flex-shrink: 0; }
-    .current-ball.golden-ball { background: radial-gradient(circle at 30% 30%, #fffbeb, #fbbf24 55%, #d97706); box-shadow: 0 0 24px #fde047; border: 3px solid #fff; }
-    .current-ball.ball-red { background: radial-gradient(circle at 30% 30%, #fca5a5, #ef4444 70%, #991b1b); color: #fff; }
-    .current-ball.ball-blue { background: radial-gradient(circle at 30% 30%, #93c5fd, #3b82f6 70%, #1e40af); color: #fff; }
-    .current-ball.ball-green { background: radial-gradient(circle at 30% 30%, #86efac, #22c55e 70%, #166534); color: #fff; }
-    .ball-pop { animation: ballPop 0.3s cubic-bezier(0.34,1.56,0.64,1); }
-    @keyframes ballPop { 0% { transform: scale(0.5); } 100% { transform: scale(1); } }
-    .called-meta { flex: 1; min-width: 170px; }
-    .call-phrase { font-size: 0.88rem; font-weight: 700; color: var(--amber); min-height: 20px; }
-    .last-five { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; align-items: center; }
-    .mini-ball { width: 28px; height: 28px; border-radius: 50%; background: var(--paper-2); border: 1.5px solid var(--paper-border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.76rem; cursor: pointer; }
-    .ticket-tabs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 7px; }
-    .t-tab-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--paper-border); background: var(--paper-2); color: var(--ink); font-size: 0.74rem; font-weight: 800; cursor: pointer; }
-    .t-tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .ticket-theme-cream .tambola-ticket { background: #fffdf5; border-color: var(--custom-accent); color: #1e293b; }
-    .ticket-theme-gold .tambola-ticket { background: linear-gradient(135deg, #fef9c3, #fde68a); border-color: #b45309; color: #1e293b; }
-    .ticket-theme-emerald .tambola-ticket { background: linear-gradient(135deg, #ecfdf5, #a7f3d0); border-color: #059669; color: #064e3b; }
-    .ticket-theme-neon .tambola-ticket { background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #22d3ee; color: #f8fafc; }
-    body[data-theme="dark"] .ticket-theme-cream .tambola-ticket, body[data-theme="cyber"] .ticket-theme-cream .tambola-ticket { background: #1e293b; border-color: var(--custom-accent); color: #f8fafc; }
-    body[data-theme="dark"] .ticket-theme-cream .t-cell, body[data-theme="cyber"] .ticket-theme-cream .t-cell { background: #0f172a; border-color: #334155; color: #f8fafc; }
-    body[data-theme="dark"] .ticket-theme-cream .t-cell.empty { background: #172033; }
-    .tex-dots .tambola-ticket { background-image: radial-gradient(rgba(148,163,184,0.22) 1.5px, transparent 1.5px) !important; background-size: 12px 12px !important; }
-    .tex-stripes .tambola-ticket { background-image: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(148,163,184,0.08) 8px, rgba(148,163,184,0.08) 16px) !important; }
-    .frame-fire .tambola-ticket { border: 3px solid #f97316 !important; box-shadow: 0 0 14px rgba(249,115,22,0.5); }
-    .frame-diamond .tambola-ticket { border: 3px solid #38bdf8 !important; box-shadow: 0 0 14px rgba(56,189,248,0.55); }
-    .frame-royal .tambola-ticket { border: 3px double #eab308 !important; box-shadow: 0 0 16px rgba(234,179,8,0.55); }
-    .tambola-ticket { border: 2.5px dashed var(--custom-accent); border-radius: 13px; padding: 7px; margin-bottom: 9px; page-break-inside: avoid; }
-    .tambola-ticket.vip-ticket { border-style: solid; border-color: #eab308; box-shadow: 0 0 14px rgba(234,179,8,0.45); }
-    .tambola-ticket.one-away-glow { outline: 3px solid #f97316; box-shadow: 0 0 16px rgba(249,115,22,0.65); }
-    .tambola-ticket.victory-shimmer { border: 3px solid #fbbf24 !important; box-shadow: 0 0 22px #fde047 !important; animation: readyGlow 0.9s infinite alternate; }
-    .ticket-header-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 800; margin-bottom: 4px; }
-    .t-grid { display: grid; gap: 3px; }
-    .t-cell { aspect-ratio: 1 / 1; border-radius: 7px; border: 1.5px solid rgba(100,116,139,0.35); background: rgba(255,255,255,0.85); color: #0f172a; font-family: 'Fredoka', sans-serif; font-size: calc(clamp(0.86rem, 2.7vw, 1.1rem) * var(--ticket-scale)); font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; position: relative; }
-    .ticket-theme-neon .t-cell { background: #1e293b; color: #38bdf8; border-color: #334155; }
-    .t-cell.empty { background: rgba(148,163,184,0.14); border-style: dashed; cursor: default; }
-    .t-cell.marked { background: linear-gradient(135deg, #16a34a, #15803d) !important; color: #fff !important; border-color: #14532d !important; transform: scale(0.95); }
-    .t-cell.marked[data-dabber]:not([data-dabber=""])::after { content: attr(data-dabber); position: absolute; top: 1px; right: 2px; font-size: 0.62rem; line-height: 1; }
-    .t-cell.lucky-cell { box-shadow: inset 0 0 0 2.5px #eab308; }
-    .t-cell.golden-row-cell { box-shadow: inset 0 0 0 1.5px rgba(234,179,8,0.55); }
-    .t-cell.highlight-num { animation: cellPulse 0.6s ease-in-out 4; outline: 3px solid #f59e0b; z-index: 2; }
-    @keyframes cellPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
-    .avatar-pic { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; vertical-align: middle; }
-    .progress-wrap { height: 8px; background: var(--paper-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--paper-border); margin: 5px 0 8px; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #16a34a); transition: width 0.25s; }
-    .race-row { margin-bottom: 5px; font-size: 0.74rem; font-weight: 700; }
-    .race-bar-bg { height: 8px; background: var(--paper-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--paper-border); margin-top: 2px; }
-    .race-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #f59e0b); transition: width 0.3s; }
-    .claims-popup-zone { position: relative; margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed var(--paper-border); }
-    .claim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 7px; }
-    .claim-btn { padding: 10px 6px; min-height: 40px; border-radius: 11px; border: none; font-weight: 800; font-size: 0.77rem; color: #fff; background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 3px 0 #1e40af; cursor: pointer; text-align: center; }
-    .claim-btn.claimed { background: linear-gradient(135deg, #16a34a, #15803d); box-shadow: 0 3px 0 #166534; cursor: default; }
-    .claim-btn.locked-out { background: #475569 !important; box-shadow: none !important; cursor: not-allowed; opacity: 0.75; }
-    .claim-btn.claim-ready { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 0 16px rgba(245,158,11,0.75); animation: readyGlow 1.1s infinite alternate; }
-    @keyframes readyGlow { from { transform: scale(1); } to { transform: scale(1.03); } }
-    .draw-popup { position: absolute; inset: 4px; z-index: 30; background: rgba(15,23,42,0.94); border: 3px solid #fbbf24; border-radius: 16px; color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; pointer-events: none; }
-    .draw-popup.show { display: flex; }
-    .draw-popup-num { font-family: 'Fredoka', sans-serif; font-size: 2.9rem; line-height: 1; color: #fde047; }
-    .draw-popup-phrase { font-size: 0.86rem; font-weight: 700; color: #e2e8f0; margin-top: 4px; }
-    .master-board { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 7px; }
-    .mb-cell { aspect-ratio: 1 / 1; border-radius: 6px; border: 1px solid var(--board-cell-border); background: var(--board-cell-bg); color: var(--muted); font-weight: 700; font-size: clamp(0.62rem, 2vw, 0.8rem); display: flex; align-items: center; justify-content: center; user-select: none; }
-    .mb-cell.called { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-color: #b45309; cursor: pointer; }
-    .mb-cell.latest { background: linear-gradient(135deg, #e11d48, #be123c); transform: scale(1.08); z-index: 2; }
-    .mb-cell.hide-called { opacity: 0.15; }
-    .heatmap-row { display: flex; align-items: flex-end; gap: 4px; height: 42px; margin-top: 7px; padding: 4px; background: var(--paper-2); border-radius: 10px; }
-    .hm-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
-    .hm-bar { width: 100%; background: var(--blue); border-radius: 4px 4px 0 0; min-height: 3px; }
-    .hm-lbl { font-size: 0.56rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
-    .draw-log-strip { display: flex; flex-wrap: wrap; gap: 4px; max-height: 100px; overflow-y: auto; padding: 6px; background: var(--paper-2); border-radius: 10px; margin-top: 5px; }
-    .log-chip { font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: var(--input-bg); border: 1px solid var(--paper-border); }
-    .chat-box { max-height: 120px; overflow-y: auto; background: var(--paper-2); border: 1px solid var(--paper-border); border-radius: 11px; padding: 7px; margin-bottom: 6px; font-size: 0.78rem; }
-    .chat-line { margin-bottom: 4px; }
-    .chat-line strong { color: var(--blue); }
-    .emoji-bar { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
-    .emoji-btn { border: 1px solid var(--paper-border); background: var(--paper-2); border-radius: 999px; padding: 4px 9px; font-size: 0.94rem; cursor: pointer; }
-    .floating-reaction-layer { position: fixed; bottom: 24px; right: 14px; pointer-events: none; z-index: 999; display: flex; flex-direction: column-reverse; gap: 6px; align-items: flex-end; }
-    .reaction-toast { background: rgba(15,23,42,0.9); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; animation: floatUp 2.6s forwards; }
-    @keyframes floatUp { 0% { opacity: 0; transform: translateY(12px); } 15% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-28px); } }
-    .festival-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-    .fest-drop { position: absolute; top: -30px; font-size: 1.3rem; opacity: 0.65; animation: festFall linear infinite; }
-    @keyframes festFall { to { transform: translateY(110vh) rotate(360deg); } }
-    .podium-stage { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin: 14px 0; }
-    .podium-col { flex: 1; max-width: 110px; border-radius: 12px 12px 4px 4px; padding: 8px 4px; color: #fff; font-weight: 800; font-size: 0.78rem; text-align: center; }
-    .pod-1 { background: linear-gradient(180deg, #f59e0b, #b45309); min-height: 115px; }
-    .pod-2 { background: linear-gradient(180deg, #94a3b8, #475569); min-height: 85px; }
-    .pod-3 { background: linear-gradient(180deg, #b45309, #78350f); min-height: 68px; }
-    .winner-banner-overlay, .break-overlay { position: fixed; inset: 0; z-index: 1100; background: rgba(2,6,23,0.88); display: none; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 20px; }
-    .winner-banner-overlay.show, .break-overlay.show { display: flex; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.76); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 1000; }
-    .modal-backdrop.open { display: flex; }
-    .modal-card { background: var(--paper); color: var(--ink); border: 2px solid var(--paper-border); border-radius: 18px; max-width: 500px; width: 100%; padding: 16px; max-height: 90vh; overflow-y: auto; }
-    .lb-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-radius: 9px; background: var(--paper-2); border: 1px solid var(--paper-border); margin-bottom: 5px; font-size: 0.8rem; font-weight: 700; }
-    .prize-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border-radius: 8px; background: var(--paper-2); border: 1px solid var(--paper-border); font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-    .kick-x { margin-left: 4px; color: #e11d48; cursor: pointer; font-weight: 900; border: none; background: transparent; padding: 0 2px; }
-    .pinpad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 240px; margin: 12px auto; }
-    .pinpad-btn { padding: 14px; font-size: 1.2rem; font-weight: 800; border-radius: 12px; border: 1px solid var(--paper-border); background: var(--paper-2); color: var(--ink); cursor: pointer; }
-    .pat-cell { aspect-ratio: 1 / 1; border-radius: 6px; border: 1.5px solid var(--paper-border); background: var(--paper-2); cursor: pointer; }
-    .pat-cell.on { background: var(--amber); border-color: #b45309; }
-    .scratch-box { background: linear-gradient(135deg, #94a3b8, #64748b); color: #fff; border-radius: 14px; padding: 22px; text-align: center; font-weight: 800; cursor: pointer; user-select: none; margin: 10px 0; }
-    .scratch-box.revealed { background: linear-gradient(135deg, #f59e0b, #d97706); }
-    .spectator-banner { background: linear-gradient(135deg, #312e81, #4338ca); color: #fff; padding: 10px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; text-align: center; margin-bottom: 8px; }
-    .pinned-notice { background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 6px 10px; font-size: 0.8rem; font-weight: 800; margin-bottom: 8px; text-align: center; }
-    .toast-banner { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fde047; border: 1.5px solid #f59e0b; padding: 8px 15px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; z-index: 1200; display: none; max-width: 92vw; text-align: center; }
-    .toast-banner.show { display: block; }
-    .hidden { display: none !important; }
-    .seo-footer { color: #94a3b8; font-size: 0.76rem; text-align: center; margin-top: 16px; }
-    #printPackArea { display: none; }
-    @media print {
-      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
-      header, nav, footer, #lobbySection, #statusCard, #ticketActionRow, .ticket-tabs, .progress-wrap, #claimsZone, #rightSplitCol, .modal-backdrop, .toast-banner, .festival-layer, .floating-ball-pill, .live-ticker-wrap, .floating-reaction-layer, .tape, #ticketThemeSelect, #saveTicketPngBtn, #printTicketsBtn, #luckSpreadBadge, #missingHelperBadge, #markLatestBtn { display: none !important; }
-      .paper-panel { border: none !important; box-shadow: none !important; background: #fff !important; padding: 0 !important; }
-      .tambola-ticket { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; margin-bottom: 12px !important; }
-      .t-cell { background: #fff !important; color: #000 !important; border: 1px solid #444 !important; }
-      .t-cell.empty { background: #f3f4f6 !important; }
-      body.printing-pack #gameSection { display: none !important; }
-      body.printing-pack #printPackArea { display: block !important; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Digital Tambola V25 — Ultimate Edition</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+  :root{
+    --bg:#faf6ee;--card:#ffffff;--ink:#1f2937;--muted:#6b7280;--accent:#d97706;--accent2:#b45309;
+    --border:#e5dcc8;--cell:#fffdf8;--marked:#16a34a;--marked-ink:#fff;--danger:#dc2626;--gold:#f59e0b;
+  }
+  [data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--ink:#f8fafc;--muted:#94a3b8;--accent:#f59e0b;--accent2:#d97706;--border:#334155;--cell:#0f172a;--marked:#22c55e;}
+  [data-theme="casino"]{--bg:#062c1b;--card:#0b3d26;--ink:#fef3c7;--muted:#a7f3d0;--accent:#fbbf24;--accent2:#f59e0b;--border:#14532d;--cell:#052e16;--marked:#eab308;--marked-ink:#111827;}
+  [data-theme="diwali"]{--bg:#2a0a18;--card:#3f1025;--ink:#fff7ed;--muted:#fbcfe8;--accent:#fb923c;--accent2:#ea580c;--border:#6b1d3f;--cell:#240814;--marked:#f43f5e;}
+  [data-theme="cyber"]{--bg:#09090b;--card:#18181b;--ink:#e4e4e7;--muted:#a1a1aa;--accent:#06b6d4;--accent2:#0891b2;--border:#27272a;--cell:#09090b;--marked:#a855f7;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4;}
+  button,input,select{font:inherit;}
+  .wrap{max-width:1100px;margin:0 auto;padding:10px 12px 80px;}
+  .topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:10px;}
+  .brand{font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:6px;}
+  .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--border);font-size:.8rem;font-weight:600;}
+  .btn{border:none;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:transform .08s,opacity .15s;}
+  .btn:active{transform:scale(.97);}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+  .btn-sec{background:var(--bg);color:var(--ink);border:1px solid var(--border);}
+  .btn-danger{background:var(--danger);color:#fff;}
+  .btn-sm{padding:5px 9px;font-size:.8rem;border-radius:8px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;}
+  .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;}
+  @media(max-width:860px){.grid2{grid-template-columns:1fr;}}
+  .lobby{max-width:520px;margin:20px auto;}
+  .field{margin-bottom:10px;}
+  .field label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px;}
+  .field input,.field select{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  /* Caller Orb */
+  .caller-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .orb{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fde68a,var(--accent));color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.2);flex-shrink:0;}
+  .orb.suspense{animation:spinPulse .45s infinite alternate;background:radial-gradient(circle at 30% 30%,#c084fc,#6366f1);}
+  @keyframes spinPulse{from{transform:scale(.94) rotate(-8deg);}to{transform:scale(1.06) rotate(8deg);}}
+  .last5{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+  .mini-ball{width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;}
+  /* Master Board */
+  .board{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;}
+  .mcell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:.78rem;font-weight:700;background:var(--cell);border:1px solid var(--border);color:var(--muted);}
+  .mcell.drawn{background:var(--accent);color:#fff;border-color:var(--accent2);}
+  .mcell.latest{outline:3px solid var(--gold);transform:scale(1.06);}
+  .mcell.dim{opacity:.22;}
+  /* Tickets */
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+  .tab{padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:.82rem;font-weight:700;cursor:pointer;}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .ticket{border:2px solid var(--border);border-radius:12px;padding:8px;background:var(--cell);margin-bottom:10px;transition:box-shadow .2s;}
+  .ticket.one-away{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,158,11,.35);}
+  .t-head{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:700;margin-bottom:6px;}
+  .t-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;}
+  .tcell{aspect-ratio:1.05;border-radius:7px;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.92rem;cursor:pointer;position:relative;user-select:none;}
+  .tcell.empty{background:transparent;border-style:dashed;opacity:.3;cursor:default;}
+  .tcell.marked{background:var(--marked);color:var(--marked-ink);border-color:var(--marked);}
+  .tcell.find-hit{animation:findPulse 1s ease-in-out 3;outline:3px solid #3b82f6;z-index:2;}
+  @keyframes findPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.14);}}
+  /* Prizes & Claims */
+  .prize-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:10px;border:1px solid var(--border);background:var(--bg);margin-bottom:6px;font-size:.85rem;}
+  .prize-item.won{border-color:var(--marked);}
+  /* Chat */
+  .chat-box{height:170px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--bg);margin-bottom:6px;font-size:.84rem;}
+  .chat-msg{margin-bottom:4px;}
+  .chat-sender{font-weight:800;cursor:pointer;text-decoration:underline dotted;}
+  .emoji-float{position:fixed;bottom:70px;right:18px;font-size:2rem;pointer-events:none;animation:floatUp 1.4s forwards;z-index:99;}
+  @keyframes floatUp{0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(-90px) scale(1.3);}}
+  /* Modal & Timeline */
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:100;}
+  .modal-bg.open{display:flex;}
+  .modal{background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:540px;width:100%;max-height:86vh;overflow-y:auto;padding:16px;}
+  .timeline{border-left:3px solid var(--accent);padding-left:14px;margin:10px 0;}
+  .tl-item{position:relative;margin-bottom:12px;font-size:.88rem;}
+  .tl-item::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);position:absolute;left:-20px;top:5px;}
+  /* Print Area */
+  #printArea{display:none;}
+  @media print{
+    body>*:not(#printArea){display:none !important;}
+    #printArea{display:block !important;color:#000;background:#fff;padding:10px;font-family:Arial,sans-serif;}
+    .p-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0;}
+    .p-cell{border:1px solid #333;padding:6px 2px;text-align:center;font-weight:bold;font-size:12px;}
+    .p-cell.p-drawn{background:#ddd;}
+    table.p-tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;}
+    table.p-tbl th,table.p-tbl td{border:1px solid #333;padding:6px;text-align:left;}
+  }
+</style>
 </head>
-<body data-theme="paper">
-  <div id="festivalLayer" class="festival-layer"></div>
-  <div id="globalToast" class="toast-banner"></div>
-  <div id="floatingBallPill" class="floating-ball-pill">🎱 <span id="floatingBallNum">--</span></div>
-  <div id="floatingReactions" class="floating-reaction-layer"></div>
-
-  <div id="winnerBannerOverlay" class="winner-banner-overlay"><div><div style="font-size:3rem;">👑🏆🎉</div><h1 id="winnerBannerTitle" style="color:#fde047; font-size:2.2rem;">FULL HOUSE!</h1><p id="winnerBannerSub" style="font-size:1.2rem; font-weight:700;"></p></div></div>
-  <div id="breakOverlay" class="break-overlay"><div><div style="font-size:3.5rem;">☕</div><h2 style="color:#fde047;">Tea / Snacks Break!</h2><p>Host has paused the game — resuming shortly.</p><button id="resumeBreakHostBtn" class="btn btn-amber hidden" type="button">▶ Resume Game</button></div></div>
-  <div id="printPackArea"></div>
-
-  <div class="app-shell">
-    <header class="top-header">
-      <h1>🎱 Digital Tambola (Housie) V24 Ultimate</h1>
-      <p>Live Race Bars • Auto-PIN QR • Excel CSV • Telugu Host Dialogues • Victory Selfie</p>
-    </header>
-
-    <nav class="top-action-bar lockable-ui" aria-label="Global controls">
-      <div class="pill-group">
-        <select id="langSelect" style="width:auto; padding:5px 7px; font-size:0.74rem;"><option value="en">🇬🇧 EN</option><option value="te">🇮🇳 తెలుగు</option><option value="hi">🇮🇳 हिन्दी</option></select>
-        <button id="mixVoiceBtn" class="btn btn-sm btn-ghost" type="button">🌐 Mix: OFF</button>
-        <select id="roomThemeSelect" style="width:auto; padding:5px 7px; font-size:0.74rem;"><option value="paper">📜 Paper</option><option value="dark">🌙 Dark</option><option value="casino">🎰 Casino</option><option value="diwali">🪔 Diwali</option><option value="cyber">⚡ Cyber</option></select>
-        <select id="festivalSelect" style="width:auto; padding:5px 7px; font-size:0.74rem;"><option value="none">✨ FX</option><option value="sankranti">🪁 Kite</option><option value="diwali">🪔 Diya</option><option value="winter">❄️ Snow</option><option value="cricket">🏏 IPL</option></select>
-        <button id="darkModeBtn" class="btn btn-sm btn-dark" type="button">🌙</button>
-        <button id="compactBtn" class="btn btn-sm btn-ghost" type="button">📱</button>
-        <button id="thumbModeBtn" class="btn btn-sm btn-ghost" type="button">👍</button>
-        <button id="silentFlashBtn" class="btn btn-sm btn-ghost" type="button">🤫</button>
-        <button id="myStatsBtn" class="btn btn-sm btn-amber" type="button">📊 Stats</button>
-        <button id="rulesBtn" class="btn btn-sm btn-ghost" type="button">❓</button>
-      </div>
-      <div class="pill-group">
-        <select id="voiceSelect" style="width:auto; max-width:90px; padding:5px 6px; font-size:0.72rem;"><option value="">🎙️ Voice</option></select>
-        <input id="voicePitchRange" type="range" min="0.7" max="1.5" step="0.1" value="1" style="width:50px;" />
-        <button id="voiceToggleBtn" class="btn btn-sm btn-ghost" type="button">🔊</button>
-        <button id="speedToggleBtn" class="btn btn-sm btn-ghost" type="button">1x</button>
-        <button id="soundToggleBtn" class="btn btn-sm btn-ghost" type="button">🔔</button>
-        <button id="reactSfxToggleBtn" class="btn btn-sm btn-ghost" type="button">💬🔔</button>
-        <button id="beatToggleBtn" class="btn btn-sm btn-ghost" type="button">🎵</button>
-        <button id="lobbyPopupBtn" class="btn btn-sm btn-ghost" type="button">💬</button>
-        <button id="installPwaBtn" class="btn btn-sm btn-success hidden" type="button">📲</button>
-      </div>
-    </nav>
-
-    <main>
-      <section id="lobbySection">
-        <div class="grid-2">
-          <div class="paper-panel">
-            <div class="tape tape-left"></div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:5px; flex-wrap:wrap;">
-              <h2 style="margin:0;">👑 Host Room</h2>
-              <div class="pill-group">
-                <button id="dailyWheelBtn" class="btn btn-sm btn-amber" type="button">🎡 Spin</button>
-                <button id="scratchOpenBtn" class="btn btn-sm btn-amber" type="button">🎁 Scratch</button>
-                <button id="printPackBtn" class="btn btn-sm btn-ghost" type="button">🖨️ Pack</button>
-                <button id="savePresetBtn" class="btn btn-sm btn-ghost" type="button">💾</button>
-                <button id="loadPresetBtn" class="btn btn-sm btn-ghost" type="button">📂</button>
-              </div>
-            </div>
-            <div class="grid-2" style="gap:8px;">
-              <div><label class="field-label">Name</label><input id="hostNameInput" type="text" maxlength="18" placeholder="Host Name" /></div>
-              <div><label class="field-label">Avatar / Photo</label><div style="display:flex; gap:4px;"><select id="hostAvatarSelect"><option value="👑">👑</option><option value="🦁">🦁</option><option value="🐼">🐼</option><option value="🦊">🦊</option><option value="😎">😎</option><option value="🦄">🦄</option></select><label class="btn btn-sm btn-ghost" style="cursor:pointer;">📸<input id="avatarPhotoInput" type="file" accept="image/*" class="hidden" /></label></div></div>
-            </div>
-            <div class="grid-2" style="gap:8px;">
-              <div><label class="field-label">Tickets</label><select id="hostTicketCount"><option value="1">1 Ticket</option><option value="2">2 Tickets</option><option value="3">3 Tickets</option><option value="6">6 Tickets (Full Sheet)</option><option value="0">📋 Caller-Only (0 Tickets)</option></select></div>
-              <div><label class="field-label">AI Bots</label><select id="hostBotsSelect"><option value="0">0 Bots</option><option value="2">2 AI Bots</option><option value="3">3 AI Bots</option><option value="4">4 AI Bots</option></select></div>
-            </div>
-            <details style="margin-top:8px; background:var(--paper-2); padding:8px; border-radius:10px; border:1px solid var(--paper-border);">
-              <summary style="cursor:pointer; font-weight:800; font-size:0.8rem;">⚙️ Advanced Host Rules (V9–V24)</summary>
-              <div class="grid-2" style="gap:6px; margin-top:6px;">
-                <div><label class="field-label">Ball Mode</label><select id="hostBallModeSelect"><option value="90">90-Ball</option><option value="60">⚡ 60-Ball</option></select></div>
-                <div><label class="field-label">Room PIN</label><input id="hostPinInput" type="text" maxlength="4" inputmode="numeric" placeholder="Optional" /></div>
-                <div><label class="field-label">Tournament</label><select id="hostRoundsSelect"><option value="0">∞ Unlim</option><option value="3">3 Rnds</option><option value="5">5 Rnds</option><option value="10">10 Rnds</option></select></div>
-                <div><label class="field-label">Bot Speed</label><select id="hostBotSpeedSelect"><option value="1700">🐢 Easy</option><option value="900" selected>⚡ Norm</option><option value="350">🔥 Pro</option></select></div>
-                <div><label class="field-label">Ticket Price ₹</label><input id="hostTicketPrice" type="number" min="0" value="0" /></div>
-                <div><label class="field-label">Lobby Timer</label><select id="lobbyCountdownSelect"><option value="0">Manual</option><option value="60">1m</option><option value="120">2m</option><option value="300">5m</option></select></div>
-                <div><label class="field-label">Lucky # (1-90)</label><input id="hostLuckyInput" type="number" min="1" max="90" placeholder="Optional" /></div>
-                <div><label class="field-label">Party Title</label><input id="hostEventInput" type="text" maxlength="24" placeholder="Digital Swami" /></div>
-              </div>
-              <label class="field-label">Pinned Room Notice</label><input id="pinnedNoticeInput" type="text" maxlength="80" placeholder="e.g. Full House winner gets a gift!" />
-              <label class="field-label">Welcome Voice Greeting</label><input id="hostWelcomeInput" type="text" maxlength="60" placeholder="Welcome to Tambola!" />
-              <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; font-size:0.72rem; font-weight:700;">
-                <label><input type="checkbox" id="hostBogeyLockChk" /> 🚫 Bogey Lock</label>
-                <label><input type="checkbox" id="hostManualVerifyChk" /> ⚖️ Manual Verify</label>
-                <label><input type="checkbox" id="hostHardcoreChk" /> 🔒 No Auto-Mark</label>
-                <label><input type="checkbox" id="hostSameTicketsChk" /> 🔁 Keep Tickets</label>
-                <label><input type="checkbox" id="hostTeamModeChk" /> 🔴🔵 Teams</label>
-                <label><input type="checkbox" id="hostAutoNextChk" /> ⏳ Auto-Next</label>
-                <label><input type="checkbox" id="hostAutoClaimChk" /> ⚡ Auto-Claim</label>
-                <label><input type="checkbox" id="hostTieSplitChk" /> 🤝 Tie-Split</label>
-                <label><input type="checkbox" id="hostPowerUpsChk" /> 🛡️ Shield</label>
-                <label><input type="checkbox" id="hostGoldenBallChk" checked /> 🌟 Golden 2x</label>
-                <label><input type="checkbox" id="hostVipTicketChk" checked /> 🎫 VIP 2x</label>
-                <label><input type="checkbox" id="hostGoldenLineChk" checked /> 🌟 Golden Line</label>
-                <label><input type="checkbox" id="hostDoubleDrawChk" /> 🎲 Double-Draw</label>
-                <label><input type="checkbox" id="hostSuddenDeathChk" /> ❤️ 5-Lives</label>
-                <label><input type="checkbox" id="hostMysteryPrizeChk" /> ❓ Mystery</label>
-                <label><input type="checkbox" id="hostSwap30Chk" /> 🔄 Swap @30</label>
-                <label><input type="checkbox" id="hostHotPotatoChk" /> 🥔 Potato</label>
-                <label><input type="checkbox" id="hostSpeedEscChk" /> 🚀 Speed Esc</label>
-                <label><input type="checkbox" id="hostMemoryFlashChk" /> 🧠 Memory 3s</label>
-                <label><input type="checkbox" id="hostGraceChk" /> ⏱️ 2s Grace</label>
-                <label><input type="checkbox" id="shakeDrawChk" /> 📱 Shake Draw</label>
-                <label><input type="checkbox" id="colorBallsChk" /> 🎨 3-Color Balls</label>
-                <label><input type="checkbox" id="coinSfxChk" /> 🪙 Coin SFX</label>
-                <label><input type="checkbox" id="autoNightChk" /> 🌙 Night 7PM</label>
-              </div>
-              <div style="margin-top:8px;">
-                <div class="pill-group" style="margin-bottom:4px;"><button class="btn btn-sm btn-ghost preset-btn" data-preset="quick" type="button">⚡ Quick</button><button class="btn btn-sm btn-ghost preset-btn" data-preset="kitty" type="button">💎 Kitty</button><button class="btn btn-sm btn-ghost preset-btn" data-preset="club" type="button">👑 Club</button><button id="openPatternBtn" class="btn btn-sm btn-amber" type="button">🧩 Pattern</button><button id="renamePrizesBtn" class="btn btn-sm btn-ghost" type="button">✏️ Rename</button></div>
-                <div id="hostPrizeConfig" style="display:flex; flex-wrap:wrap; gap:4px;"></div>
-              </div>
-            </details>
-            <div class="grid-2" style="gap:8px; margin-top:10px;"><button id="hostBtn" class="btn btn-primary" type="button">🚀 Host Live Room</button><button id="soloBotsBtn" class="btn btn-purple" type="button">🤖 Solo vs Bots</button></div>
-            <div class="pill-group" style="margin-top:7px;"><button id="resumeHostBtn" class="btn btn-sm btn-amber hidden" type="button">♻️ Resume</button><button id="editNicknamesBtn" class="btn btn-sm btn-ghost" type="button">🗣️ Nicknames</button><label class="btn btn-sm btn-ghost" style="cursor:pointer;">🔊 Chime<input id="customChimeInput" type="file" accept="audio/*" class="hidden" /></label><button id="importSeriesBtn" class="btn btn-sm btn-ghost" type="button">📥 JSON</button><input id="importSeriesFile" type="file" accept=".json" class="hidden" /></div>
-            <div class="watermark">Digital Swami</div>
-          </div>
-
-          <div class="paper-panel">
-            <div class="tape tape-right"></div>
-            <h2>🎟️ Join a Room</h2>
-            <div id="recentRoomsBar" class="pill-group" style="margin-bottom:6px;"></div>
-            <div class="grid-2" style="gap:8px;"><div><label class="field-label">Your Name</label><input id="joinNameInput" type="text" maxlength="18" placeholder="Player Name" /></div><div><label class="field-label">Avatar</label><select id="joinAvatarSelect"><option value="😎">😎 Cool</option><option value="🦁">🦁 Lion</option><option value="🐼">🐼 Panda</option><option value="🦊">🦊 Fox</option><option value="🦄">🦄 Unicorn</option><option value="🐯">🐯 Tiger</option></select></div></div>
-            <div class="grid-2" style="gap:8px;"><div><label class="field-label">Room Code</label><input id="roomCodeInput" type="text" maxlength="10" placeholder="e.g. TMB482" style="text-transform:uppercase;" /></div><div><label class="field-label">Room PIN</label><div style="display:flex; gap:4px;"><input id="joinPinInput" type="password" maxlength="4" placeholder="PIN" /><button id="openPinPadBtn" class="btn btn-sm btn-ghost" type="button">🔢</button></div></div></div>
-            <div class="grid-2" style="gap:8px;"><div><label class="field-label">Tickets</label><select id="joinTicketCount"><option value="1">1 Ticket</option><option value="2">2 Tickets</option><option value="3">3 Tickets</option><option value="6">6 Tickets (Full Sheet)</option></select></div><div><label class="field-label">🍀 Lucky # (1-90)</label><input id="joinLuckyInput" type="number" min="1" max="90" placeholder="Optional" /></div></div>
-            <label style="font-size:0.78rem; font-weight:700; display:flex; align-items:center; gap:6px; margin-top:8px;"><input type="checkbox" id="spectatorJoinChk" /> 👀 Watch Live (Spectator)</label>
-            <button id="joinBtn" class="btn btn-success" style="width:100%; margin-top:12px;" type="button">🎯 Join Live Game</button>
-            <div id="joinStatusMsg" style="margin-top:6px; font-size:0.8rem; font-weight:700; color:var(--amber); min-height:18px;"></div>
-            <div class="watermark">Digital Swami</div>
-          </div>
-        </div>
-      </section>
-
-      <section id="gameSection" class="hidden">
-        <div id="pinnedNoticeBanner" class="pinned-notice hidden"></div>
-        <div class="live-ticker-wrap"><div id="liveTickerInner" class="live-ticker-inner">🎱 Welcome to Digital Tambola V24 Ultimate!</div></div>
-
-        <div id="statusCard" class="paper-panel">
-          <div class="tape tape-left"></div><div class="tape tape-right"></div>
-          <div class="status-bar">
-            <div class="pill-group">
-              <span class="badge badge-live" id="roomBadge">Room: ----</span>
-              <span class="badge" id="roundBadge">Round 1</span>
-              <span class="badge" id="stopwatchBadge">⏱️ 00:00</span>
-              <span class="badge" id="playersBadge">👥 1</span>
-              <span class="badge badge-pot hidden" id="potBadge">💰 ₹0</span>
-              <span class="badge hidden" id="potatoBadge">🥔 --</span>
-              <span class="badge hidden" id="livesBadge">❤️❤️❤️❤️❤️</span>
-              <span class="badge hidden" id="streakBadge">🔥</span>
-              <span class="badge hidden" id="shieldBadge">🛡️ 1</span>
-              <span class="badge badge-tension hidden" id="tensionTicker">🔥</span>
-            </div>
-            <div class="pill-group">
-              <button id="touchLockBtn" class="btn btn-sm btn-ghost" type="button">🔓 UI</button>
-              <button id="repeatBallBtn" class="btn btn-sm btn-ghost lockable-ui" type="button">🔁</button>
-              <button id="tvModeBtn" class="btn btn-sm btn-ghost lockable-ui" type="button">📺 TV</button>
-              <button id="gamePopupBtn" class="btn btn-sm btn-ghost lockable-ui" type="button">💬</button>
-              <button id="inviteBtn" class="btn btn-sm btn-amber lockable-ui" type="button">📲</button>
-              <button id="leaveRoomBtn" class="btn btn-sm btn-danger lockable-ui" type="button">🚪</button>
-            </div>
-          </div>
-
-          <div class="called-display">
-            <div style="display:flex; align-items:center; gap:8px;"><div id="ballCage" class="ball-cage">🎱</div><div id="currentBall" class="current-ball">--</div></div>
-            <div class="called-meta">
-              <div id="callPhrase" class="call-phrase">Waiting for host...</div>
-              <div style="font-size:0.74rem; font-weight:700; color:var(--muted);">🎱 <span id="calledCountText">0</span>/<span id="maxBallsText">90</span> <span id="goldenBadge" class="badge hidden" style="background:#fef08a; color:#854d0e;">🌟 2x!</span> <span id="autoNextBadge" class="badge hidden">⏳ <span id="autoNextSecs">15</span>s</span></div>
-              <div class="last-five" id="lastFiveBox"><span style="font-size:0.72rem; color:var(--muted);">Last 5:</span><span class="mini-ball">-</span></div>
-            </div>
-          </div>
-
-          <div id="hostControls" class="hidden lockable-ui" style="margin-top:8px; padding-top:8px; border-top:1.5px dashed var(--paper-border);">
-            <div class="pill-group">
-              <button id="drawBtn" class="btn btn-primary" type="button">🎲 Draw</button>
-              <button id="voiceCmdBtn" class="btn btn-sm btn-ghost" type="button">🎤</button>
-              <button id="undoDrawBtn" class="btn btn-sm btn-ghost" type="button" disabled>↩️</button>
-              <button id="autoDrawBtn" class="btn btn-purple" type="button">⏱️ Auto: OFF</button>
-              <select id="autoSpeedSelect" style="width:auto; padding:6px 7px; font-size:0.76rem;"><option value="1500">⚡1.5s</option><option value="3500">3.5s</option><option value="5500" selected>5.5s</option><option value="8500">8.5s</option></select>
-              <button id="breakModeBtn" class="btn btn-sm btn-ghost" type="button">☕</button>
-              <button id="lockRoomBtn" class="btn btn-sm btn-ghost" type="button">🔓</button>
-              <button id="spinWheelBtn" class="btn btn-sm btn-amber" type="button">🎡</button>
-              <button id="diceBtn" class="btn btn-sm btn-amber" type="button">🎲</button>
-              <button id="mysteryGiftBtn" class="btn btn-sm btn-amber" type="button">🎁</button>
-              <button id="consolationBtn" class="btn btn-sm btn-amber hidden" type="button">🌟</button>
-              <button id="superOverBtn" class="btn btn-sm btn-danger" type="button">⚡</button>
-              <button id="freshSeriesBtn" class="btn btn-sm btn-ghost" type="button">🔄 Series</button>
-              <button id="newRoundBtn" class="btn btn-success" type="button" disabled>🔄 New Round</button>
-            </div>
-            <div class="pill-group" style="margin-top:5px;">
-              <button class="btn btn-sm btn-ghost sfx-board-btn" data-sfx="drumroll" type="button">🥁</button>
-              <button class="btn btn-sm btn-ghost sfx-board-btn" data-sfx="fanfare" type="button">🎺</button>
-              <button class="btn btn-sm btn-ghost sfx-board-btn" data-sfx="bell" type="button">🔔</button>
-              <button class="btn btn-sm btn-ghost sfx-board-btn" data-sfx="whistle" type="button">📣</button>
-              <button class="btn btn-sm btn-amber te-talk-btn" data-te="రెడీగా ఉండండి!" type="button">🎙️ రెడీ!</button>
-              <button class="btn btn-sm btn-amber te-talk-btn" data-te="ఫుల్ హౌస్ దగ్గరలో ఉంది!" type="button">🎙️ దగ్గరలో!</button>
-              <button class="btn btn-sm btn-amber te-talk-btn" data-te="సూపర్ గేమ్!" type="button">🎙️ సూపర్!</button>
-              <button id="recVoiceBtn" class="btn btn-sm btn-danger" type="button">🎙️</button>
-              <button id="replayOpenBtn" class="btn btn-sm btn-ghost" type="button">🕰️</button>
-              <button id="miniGameBtn" class="btn btn-sm btn-amber" type="button">⚡ Tap</button>
-              <span id="newRoundHint" style="font-size:0.72rem; font-weight:700; color:var(--muted);">⏳ Finish Full House</span>
-            </div>
-          </div>
-
-          <div class="emoji-bar lockable-ui">
-            <button class="emoji-btn" data-emoji="🎉" type="button">🎉</button><button class="emoji-btn" data-emoji="🔥" type="button">🔥</button><button class="emoji-btn" data-emoji="😱" type="button">😱</button><button class="emoji-btn" data-emoji="👏" type="button">👏</button><button class="emoji-btn" data-emoji="🍀" type="button">🍀</button><button class="emoji-btn" data-emoji="😂" type="button">😂</button>
-          </div>
-        </div>
-
-        <div class="split-desktop">
-          <div id="ticketPanel" class="paper-panel">
-            <div class="tape tape-left"></div>
-            <div class="lockable-ui" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:5px; margin-bottom:6px;">
-              <h2 style="margin:0;">🎟️ Tickets</h2>
-              <div class="pill-group">
-                <select id="dabberSelect" style="width:auto; padding:4px 6px; font-size:0.72rem;"><option value="">✅</option><option value="⭐">⭐</option><option value="❤️">❤️</option><option value="🪙">🪙</option><option value="🪷">🪷</option></select>
-                <select id="frameSelect" style="width:auto; padding:4px 6px; font-size:0.72rem;"><option value="">Frame</option><option value="frame-fire">🔥 50+</option><option value="frame-diamond">💎 150+</option><option value="frame-royal">👑 300+</option></select>
-                <select id="textureSelect" style="width:auto; padding:4px 6px; font-size:0.72rem;"><option value="">Plain</option><option value="tex-dots">Dots</option><option value="tex-stripes">Stripes</option></select>
-                <button id="fontMinusBtn" class="btn btn-sm btn-ghost" type="button">A-</button>
-                <button id="fontPlusBtn" class="btn btn-sm btn-ghost" type="button">A+</button>
-                <input id="ticketColorInput" type="color" value="#d97706" style="width:24px; height:24px; padding:0; border:none; background:none;" />
-                <button id="paperTrackerBtn" class="btn btn-sm btn-ghost" type="button">📱</button>
-                <select id="ticketThemeSelect" style="width:auto; padding:4px 6px; font-size:0.72rem;"><option value="cream">📜</option><option value="gold">✨</option><option value="emerald">💚</option><option value="neon">🌌</option></select>
-                <button id="saveTicketPngBtn" class="btn btn-sm btn-ghost" type="button">🖼️</button>
-                <button id="printTicketsBtn" class="btn btn-sm btn-ghost" type="button">🖨️</button>
-                <button id="receiptBtn" class="btn btn-sm btn-ghost" type="button">🧾</button>
-              </div>
-            </div>
-
-            <div id="spectatorBanner" class="spectator-banner hidden">👀 Spectator Mode — Predict Full House (+20 pts): <select id="spectatorPredictSelect" style="margin-top:6px;"><option value="">-- Pick Winner --</option></select></div>
-            <div id="ticketActionRow" class="pill-group lockable-ui" style="margin-bottom:5px;">
-              <button id="changeTicketBtn" class="btn btn-sm btn-amber" type="button">🔀 Change</button>
-              <button id="giftTicketBtn" class="btn btn-sm btn-ghost hidden" type="button">🎁 Gift</button>
-              <button id="rerollTokenBtn" class="btn btn-sm btn-purple hidden" type="button">🎲 Reroll</button>
-              <button id="autoMarkBtn" class="btn btn-sm btn-purple" type="button">🪄 Auto: ON</button>
-              <button id="markLatestBtn" class="btn btn-sm btn-success hidden" type="button">⚡ Mark</button>
-              <button id="targetWatchBtn" class="btn btn-sm btn-ghost" type="button">🎯</button>
-              <span class="badge" id="markedProgressBadge">🎯 0/15</span>
-              <span class="badge" id="winOddsBadge">📊 0%</span>
-            </div>
-
-            <div id="ticketTabsBar" class="ticket-tabs hidden"></div>
-            <div id="missingHelperBadge" class="badge badge-pot hidden" style="margin-bottom:6px; width:100%; justify-content:center;"></div>
-            <div class="progress-wrap"><div id="markedProgressFill" class="progress-fill"></div></div>
-            <div id="ticketContainer" class="ticket-theme-cream"><div id="ticketGrid"></div></div>
-
-            <div id="claimsZone" class="claims-popup-zone">
-              <div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="margin:0;">🏆 Claim Stickers</h3><span id="bogeyLockBadge" class="badge hidden" style="background:#fee2e2; color:#991b1b;">🚫 <span id="bogeyCountdown">10</span>s</span></div>
-              <div id="claimButtonsGrid" class="claim-grid"></div>
-              <div id="drawPopup" class="draw-popup" aria-live="polite"><div id="drawPopupNum" class="draw-popup-num">42</div><div id="drawPopupPhrase" class="draw-popup-phrase">Number 42!</div></div>
-            </div>
-            <div class="watermark" id="ticketWatermark">Digital Swami</div>
-          </div>
-
-          <div id="rightSplitCol" class="lockable-ui">
-            <div class="paper-panel">
-              <div class="tape tape-left"></div>
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; flex-wrap:wrap;"><h3 style="margin:0;">📋 Master Board</h3><div class="pill-group"><button id="boardFilterBtn" class="btn btn-sm btn-ghost" type="button">🔍 Remaining</button><span id="boardOrderToast" class="badge">Tap #</span></div></div>
-              <div id="masterBoard" class="master-board"></div>
-              <div style="margin-top:8px; font-size:0.74rem; font-weight:800;">🔥 Heat Map</div>
-              <div id="heatMapBar" class="heatmap-row"></div>
-              <details style="margin-top:8px;"><summary style="cursor:pointer; font-weight:800; font-size:0.78rem;">📜 Draw Log &amp; Audit</summary><div id="drawLogStrip" class="draw-log-strip">No calls yet.</div><div id="auditLogBox" class="draw-log-strip" style="margin-top:4px;">No claims yet.</div></details>
-            </div>
-
-            <div class="paper-panel">
-              <div class="tape tape-right"></div>
-              <div id="teamScorePanel" class="hidden" style="margin-bottom:8px;"><h3>🔴🔵 Teams</h3><div class="grid-2" style="gap:6px;"><div class="lb-row"><span>🔴 Alpha</span><span id="teamAlphaPts">0</span></div><div class="lb-row"><span>🔵 Beta</span><span id="teamBetaPts">0</span></div></div></div>
-              <div style="margin-bottom:8px;"><h3 style="margin:0 0 5px;">🐎 Live Race to Full House</h3><div id="raceBarsPanel"></div></div>
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
-                <h3 style="margin:0;">🏅 Leaderboard</h3>
-                <div class="pill-group">
-                  <button id="settlementBtn" class="btn btn-sm btn-primary" type="button">🧮</button>
-                  <button id="exportCsvBtn" class="btn btn-sm btn-success" type="button">📊 CSV</button>
-                  <button id="copyWaSummaryBtn" class="btn btn-sm btn-success" type="button">💬 WA</button>
-                  <button id="shareWinnersPngBtn" class="btn btn-sm btn-amber" type="button">🏅</button>
-                  <button id="storyPngBtn" class="btn btn-sm btn-purple" type="button">📱 Story</button>
-                  <button id="selfieBtn" class="btn btn-sm btn-amber" type="button">📸 Selfie</button>
-                  <button id="certPngBtn" class="btn btn-sm btn-amber" type="button">📜</button>
-                  <button id="saveSeriesUrlBtn" class="btn btn-sm btn-ghost" type="button">🔗</button>
-                  <button id="exportLedgerBtn" class="btn btn-sm btn-ghost" type="button">📄</button>
-                  <button id="exportSeriesJsonBtn" class="btn btn-sm btn-ghost" type="button">💾</button>
-                </div>
-              </div>
-              <div id="seriesLeaderboardPanel" style="margin-top:6px;"></div>
-              <h3 style="margin-top:8px;">⚡ Round Winners</h3><div id="roundLeaderboardPanel"></div>
-              <div id="mvpAwardsBox" style="margin-top:6px;"></div>
-              <h3 style="margin-top:8px;">👥 Players</h3><div id="playersListPanel" style="display:flex; flex-wrap:wrap; gap:4px;"></div>
-
-              <div style="margin-top:10px; padding-top:8px; border-top:1.5px dashed var(--paper-border);">
-                <h3 style="margin:0 0 5px;">💬 Room Chat</h3>
-                <div id="chatBox" class="chat-box"><div style="color:var(--muted);">Say hi!</div></div>
-                <div class="pill-group" style="margin-bottom:4px;"><button class="btn btn-sm btn-ghost quick-chat-btn" data-msg="🔥 1 to go!" type="button">🔥 1 left</button><button class="btn btn-sm btn-ghost quick-chat-btn" data-msg="సూపర్! 🔥" type="button">సూపర్!</button><button class="btn btn-sm btn-ghost quick-chat-btn" data-msg="ఒక్కటే బాకీ! 😱" type="button">ఒక్కటే బాకీ!</button><button class="btn btn-sm btn-ghost quick-chat-btn" data-msg="వెయిట్! ⏳" type="button">వెయిట్!</button><button class="btn btn-sm btn-ghost quick-chat-btn" data-msg="ఫుల్ హౌస్! 🎯" type="button">ఫుల్ హౌస్!</button></div>
-                <div style="display:flex; gap:5px;"><input id="chatInput" type="text" maxlength="80" placeholder="Message..." /><button id="micChatBtn" class="btn btn-sm btn-ghost" type="button">🎙️</button><button id="sendChatBtn" class="btn btn-primary btn-sm" type="button">Send</button></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="seo-footer">Digital Tambola (Housie) V24 Ultimate • Digital Swami</footer>
+<body>
+<div class="wrap">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="brand">🎱 Digital Tambola <span class="pill">V25</span></div>
+    <div class="row">
+      <span id="roomBadge" class="pill" style="display:none"></span>
+      <select id="themeSel" class="btn-sec btn-sm" onchange="setTheme(this.value)">
+        <option value="cream">☀️ Cream</option>
+        <option value="dark">🌙 Dark</option>
+        <option value="casino">🃏 Casino</option>
+        <option value="diwali">🪔 Diwali</option>
+        <option value="cyber">⚡ Cyber</option>
+      </select>
+      <select id="langSel" class="btn-sec btn-sm" onchange="setLang(this.value)">
+        <option value="en">EN</option>
+        <option value="te">TE (తెలుగు)</option>
+        <option value="hi">HI (हिंदी)</option>
+      </select>
+      <button class="btn btn-sec btn-sm" onclick="toggleMuteAudio()" id="audioBtn">🔊</button>
+    </div>
   </div>
 
-  <!-- Modals -->
-  <div id="inviteModal" class="modal-backdrop"><div class="modal-card"><h3>📲 Invite — <span id="modalRoomCode"></span></h3><div style="text-align:center; margin:8px 0;"><img id="qrImage" alt="QR" style="width:160px; height:160px; background:#fff; padding:6px; border-radius:10px;" /></div><div class="pill-group" style="justify-content:center;"><button id="copyInviteBtn" class="btn btn-primary btn-sm" type="button">📋 Copy</button><button id="whatsappInviteBtn" class="btn btn-success btn-sm" type="button">💬 WhatsApp</button><button id="icsCalendarBtn" class="btn btn-amber btn-sm" type="button">📅 .ics</button><button id="closeInviteBtn" class="btn btn-ghost btn-sm" type="button">Close</button></div></div></div>
-  <div id="verifyModal" class="modal-backdrop"><div class="modal-card"><h3>⚖️ Verify Claim</h3><div id="verifyMeta" style="font-weight:700; margin-bottom:8px;"></div><div id="verifyTicketsPreview"></div><div class="pill-group" style="justify-content:flex-end; margin-top:10px;"><button id="verifyRejectBtn" class="btn btn-danger" type="button">❌ Reject</button><button id="verifyApproveBtn" class="btn btn-success" type="button">✅ Approve</button></div></div></div>
-  <div id="statsModal" class="modal-backdrop"><div class="modal-card"><h3>📊 Stats, Hot Numbers &amp; Club</h3><div id="statsBody"></div><h3 style="margin-top:8px;">🔥 Hot Numbers</h3><div id="hotNumsBody" class="draw-log-strip"></div><h3 style="margin-top:8px;">🎖️ Badges</h3><div id="badgesBody" style="display:flex; flex-wrap:wrap; gap:5px;"></div><h3 style="margin-top:8px;">🏛️ Hall of Fame</h3><div id="hofBody"></div><div class="pill-group" style="justify-content:space-between; margin-top:10px;"><button id="resetStatsBtn" class="btn btn-sm btn-danger" type="button">🗑️ Reset</button><button id="closeStatsBtn" class="btn btn-ghost" type="button">Close</button></div></div></div>
-  <div id="rulesModal" class="modal-backdrop"><div class="modal-card"><div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="margin:0;">❓ Prize Rules</h3><button id="rulesLangBtn" class="btn btn-sm btn-amber" type="button">🇮🇳 తెలుగు రూల్స్</button></div><div id="rulesBody" style="font-size:0.78rem; line-height:1.45; margin-top:8px;"></div><button id="closeRulesBtn" class="btn btn-primary" style="width:100%; margin-top:8px;" type="button">Close</button></div></div>
-  <div id="wheelModal" class="modal-backdrop"><div class="modal-card" style="text-align:center;"><h3>🎡 Spin-the-Wheel</h3><canvas id="wheelCanvas" width="260" height="260"></canvas><div id="wheelResult" style="font-weight:800; margin:6px 0; color:var(--amber);"></div><div class="pill-group" style="justify-content:center;"><button id="spinNowBtn" class="btn btn-amber" type="button">🎡 Spin!</button><button id="closeWheelBtn" class="btn btn-ghost" type="button">Close</button></div></div></div>
-  <div id="champModal" class="modal-backdrop"><div class="modal-card" style="text-align:center;"><h2>🏆 Tournament Podium!</h2><div id="champStage" class="podium-stage"></div><div id="champPodiumList"></div><button id="closeChampBtn" class="btn btn-primary" style="width:100%; margin-top:10px;" type="button">Celebrate! 🎉</button></div></div>
-  <div id="nicknamesModal" class="modal-backdrop"><div class="modal-card"><h3>🗣️ Custom Nicknames</h3><div class="grid-2" style="gap:6px;"><input id="nickNumInput" type="number" min="1" max="90" placeholder="#" /><input id="nickPhraseInput" type="text" maxlength="40" placeholder="Phrase" /></div><button id="saveNickBtn" class="btn btn-primary btn-sm" style="margin-top:6px;" type="button">Save</button><div id="nickListBox" class="draw-log-strip" style="margin-top:6px;"></div><button id="closeNickBtn" class="btn btn-ghost btn-sm" style="margin-top:8px;" type="button">Close</button></div></div>
-  <div id="pinPadModal" class="modal-backdrop"><div class="modal-card" style="text-align:center;"><h3>🔢 PIN</h3><div id="pinPadDisplay" style="font-size:1.5rem; letter-spacing:8px; font-weight:800;">----</div><div class="pinpad-grid" id="pinPadGrid"></div><button id="closePinPadBtn" class="btn btn-ghost btn-sm" type="button">Done</button></div></div>
-  <div id="patternModal" class="modal-backdrop"><div class="modal-card" style="text-align:center;"><h3>🧩 Custom Pattern</h3><div id="patternGrid" style="display:grid; grid-template-columns:repeat(9, 1fr); gap:4px; margin:10px 0;"></div><button id="closePatternBtn" class="btn btn-primary btn-sm" type="button">Save Pattern</button></div></div>
-  <div id="paperTrackerModal" class="modal-backdrop"><div class="modal-card"><h3>📱 Paper Ticket Sync</h3><textarea id="paperNumsInput" rows="3" placeholder="15 numbers separated by space/comma"></textarea><div class="pill-group" style="margin-top:8px; justify-content:flex-end;"><button id="applyPaperBtn" class="btn btn-primary btn-sm" type="button">Sync</button><button id="closePaperBtn" class="btn btn-ghost btn-sm" type="button">Close</button></div></div></div>
-  <div id="replayModal" class="modal-backdrop"><div class="modal-card"><h3>🕰️ Replay</h3><input id="replaySlider" type="range" min="0" max="0" value="0" style="width:100%;" /><div id="replayInfo" style="font-weight:700; margin:8px 0;"></div><button id="closeReplayBtn" class="btn btn-ghost btn-sm" type="button">Close</button></div></div>
-  <div id="scratchModal" class="modal-backdrop"><div class="modal-card" style="text-align:center;"><h3>🎁 Daily Scratch</h3><div id="scratchBox" class="scratch-box">✨ TAP TO SCRATCH! ✨</div><button id="closeScratchBtn" class="btn btn-ghost btn-sm" type="button">Close</button></div></div>
-  <div id="targetModal" class="modal-backdrop"><div class="modal-card"><h3>🎯 Target Numbers (Up to 3)</h3><input id="targetNumsInput" type="text" placeholder="e.g. 7, 22, 88" /><div class="pill-group" style="margin-top:8px; justify-content:flex-end;"><button id="saveTargetsBtn" class="btn btn-primary btn-sm" type="button">Save</button><button id="closeTargetsBtn" class="btn btn-ghost btn-sm" type="button">Close</button></div></div></div>
-  <div id="renameModal" class="modal-backdrop"><div class="modal-card"><h3>✏️ Rename Prizes</h3><div id="renameList" style="max-height:260px; overflow-y:auto;"></div><button id="closeRenameBtn" class="btn btn-primary btn-sm" style="margin-top:8px; width:100%;" type="button">Done</button></div></div>
-  <div id="printPackModal" class="modal-backdrop"><div class="modal-card" style="text-align:center;"><h3>🖨️ Offline Party Pack</h3><select id="packCountSelect"><option value="6">6 Tickets (1 Sheet)</option><option value="12">12 Tickets (2 Sheets)</option><option value="18">18 Tickets (3 Sheets)</option></select><div class="pill-group" style="margin-top:10px; justify-content:center;"><button id="doPrintPackBtn" class="btn btn-primary btn-sm" type="button">🖨️ Print Now</button><button id="closePrintPackBtn" class="btn btn-ghost btn-sm" type="button">Close</button></div></div></div>
-  <div id="settlementModal" class="modal-backdrop"><div class="modal-card"><h3>🧮 Kitty Party ₹ Settlement</h3><div id="settlementBody"></div><button id="closeSettlementBtn" class="btn btn-ghost btn-sm" style="width:100%; margin-top:8px;" type="button">Close</button></div></div>
-  <div id="miniGameModal" class="modal-backdrop"><div class="modal-card" style="text-align:center;"><h3>⚡ Tap Golden Ball (5s)</h3><p id="miniGameStatus" style="font-weight:700;">Tap fast!</p><button id="tapGoldBtn" class="btn btn-amber" style="font-size:2rem; width:90px; height:90px; border-radius:50%;" type="button">🌟</button><div id="miniGameScore" style="font-weight:800; margin-top:8px;">Taps: 0</div><button id="closeMiniGameBtn" class="btn btn-ghost btn-sm" style="margin-top:8px;" type="button">Close</button></div></div>
-  <div id="selfieModal" class="modal-backdrop"><div class="modal-card" style="text-align:center;"><h3>📸 Victory Selfie</h3><video id="selfieVideo" autoplay playsinline style="width:100%; max-width:260px; border-radius:12px; background:#000;"></video><div class="pill-group" style="justify-content:center; margin-top:8px;"><button id="snapSelfieBtn" class="btn btn-amber btn-sm" type="button">📸 Snap!</button><button id="closeSelfieBtn" class="btn btn-ghost btn-sm" type="button">Close</button></div></div></div>
+  <!-- LOBBY -->
+  <div id="lobbyView" class="card lobby">
+    <h2 style="margin-top:0">🎉 Host or Join a Tambola Room</h2>
+    <div class="field"><label>Your Name</label><input id="nameInput" maxlength="20" placeholder="e.g. Swami" value="Player 1" /></div>
+    <div class="row">
+      <div class="field" style="flex:1"><label>Tickets (0 = Caller Only)</label>
+        <select id="tktCountSel"><option value="1">1 Ticket</option><option value="2" selected>2 Tickets</option><option value="3">3 Tickets</option><option value="6">6 Full Sheet</option><option value="0">0 (Caller Only)</option></select>
+      </div>
+      <div class="field" style="flex:1"><label>AI Bots (Solo/Host)</label>
+        <select id="botCountSel"><option value="0">0 Bots</option><option value="2" selected>2 Bots</option><option value="3">3 Bots</option></select>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <button class="btn" style="flex:1" onclick="hostRoom(true)">🌐 Host Online Room</button>
+      <button class="btn btn-sec" style="flex:1" onclick="hostRoom(false)">🤖 Play Offline / Solo</button>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0" />
+    <div class="row">
+      <input id="joinCodeInput" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink)" placeholder="Enter Room Code (e.g. TMB-4821)" />
+      <button class="btn" onclick="joinRoom()">🔗 Join Room</button>
+    </div>
+    <p id="lobbyStatus" style="font-size:.82rem;color:var(--muted);margin:8px 0 0"></p>
+  </div>
 
-  <script>
-    (() => {
-      "use strict";
-      const ALL_PRIZE_KEYS = ["jaldi5", "early7", "lucky13", "topLine", "midLine", "botLine", "doubleTop", "corners", "star", "bamboo", "pyramid", "tripleThreat", "temperature", "kingQueen", "mirror", "zeroEnders", "twins", "breakfast", "lunch", "dinner", "unluckyZero", "customPattern", "fullHouse", "fullHouse2"];
-      const DEFAULT_ENABLED_PRIZES = ["jaldi5", "topLine", "midLine", "botLine", "corners", "fullHouse"];
-      const PRIZE_POINTS = { fullHouse: 100, fullHouse2: 70, tripleThreat: 50, lucky13: 40, doubleTop: 35, star: 30, pyramid: 30, customPattern: 30, unluckyZero: 30, mirror: 30, twins: 30, zeroEnders: 25, corners: 25, bamboo: 25, temperature: 22, kingQueen: 22, topLine: 20, midLine: 20, botLine: 20, breakfast: 18, lunch: 18, dinner: 18, early7: 16, jaldi5: 15 };
-      const I18N = {
-        en: { prizes: { jaldi5: "Jaldi Five", early7: "Early Seven", lucky13: "Lucky 13", topLine: "Top Line", midLine: "Middle Line", botLine: "Bottom Line", doubleTop: "Double Top", corners: "Four Corners", star: "Star", bamboo: "Bamboo", pyramid: "Pyramid", tripleThreat: "Triple Threat", temperature: "Temperature", kingQueen: "King & Queen", mirror: "Mirror Pair", zeroEnders: "Zero-Enders", twins: "Twins", breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", unluckyZero: "Unlucky Zero", customPattern: "Custom Shape", fullHouse: "Full House", fullHouse2: "2nd Full House" } },
-        te: { prizes: { jaldi5: "జల్దీ ఫైవ్", early7: "ఎర్లీ సెవెన్", lucky13: "లక్కీ 13", topLine: "టాప్ లైన్", midLine: "మిడిల్ లైన్", botLine: "బాటమ్ లైన్", doubleTop: "డబుల్ టాప్", corners: "ఫోర్ కార్నర్స్", star: "స్టార్", bamboo: "బాంబూ", pyramid: "పిరమిడ్", tripleThreat: "ట్రిపుల్ త్రెట్", temperature: "టెంపరేచర్", kingQueen: "కింగ్ & క్వీన్", mirror: "మిర్రర్", zeroEnders: "జీరో ఎండర్స్", twins: "ట్విన్స్", breakfast: "బ్రేక్‌ఫాస్ట్", lunch: "లంచ్", dinner: "డిన్నర్", unluckyZero: "అన్‌లక్కీ జీరో", customPattern: "కస్టమ్", fullHouse: "ఫుల్ హౌస్", fullHouse2: "2వ ఫుల్ హౌస్" } },
-        hi: { prizes: { jaldi5: "जल्दी फाइव", early7: "अर्ली सेवन", lucky13: "लकी 13", topLine: "टॉप लाइन", midLine: "मिडिल लाइन", botLine: "बॉटम लाइन", doubleTop: "डबल टॉप", corners: "फोर कॉर्नर्स", star: "स्टार", bamboo: "बैंबू", pyramid: "पिरामिड", tripleThreat: "ट्रिपल थ्रेट", temperature: "टेम्परेचर", kingQueen: "किंग-क्वीन", mirror: "मिरर", zeroEnders: "ज़ेरो-एंडर्स", twins: "ट्विन्स", breakfast: "ब्रेकफास्ट", lunch: "लंच", dinner: "डिनर", unluckyZero: "अनलकी ज़ीरो", customPattern: "कस्टम", fullHouse: "फुल हाउस", fullHouse2: "2nd फुल हाउस" } }
-      };
-      const TELUGU_RHYMES = { 1: "ఒకటే ఒకటి — 1!", 7: "లక్కీ సెవెన్ — 7!", 11: "రెండు స్తంభాలు — 11!", 22: "రెండు బాతులు — 22!", 45: "సగం దారి — 45!", 50: "హాఫ్ సెంచరీ — 50!", 66: "క్లికెటీ క్లిక్ — 66!", 77: "రెండు కొడవళ్లు — 77!", 88: "రెండు లడ్డులు — 88!", 90: "ఆఖరి బంతి — 90!" };
-      const DEFAULT_PHRASES = { 1: "Kelly's Eye, 1", 7: "Lucky Seven", 11: "Two Beautiful Legs, 11", 22: "Two Little Ducks, 22", 45: "Halfway House, 45", 50: "Half Century, 50", 66: "Clickety Click, 66", 77: "Sunset Strip, 77", 88: "Two Fat Ladies, 88", 90: "Top of the Shop, 90" };
-      const BOT_NAMES = ["Bot Ravi", "Bot Priya", "Bot Arjun", "Bot Meera"];
-      const HOST_BACKUP_KEY = "digital_tambola_v24_host", PLAYER_BACKUP_KEY = "digital_tambola_v24_player", PRESET_KEY = "digital_tambola_room_preset", RECENT_ROOMS_KEY = "digital_tambola_recent_rooms", ROOM_THEME_KEY = "digital_tambola_room_theme", STATS_KEY = "digital_tambola_v24_stats", NICKS_KEY = "digital_tambola_custom_nicks", SCRATCH_KEY = "digital_tambola_daily_scratch", DAILY_WHEEL_KEY = "digital_tambola_daily_wheel";
+  <!-- GAME VIEW -->
+  <div id="gameView" style="display:none">
+    <!-- HOST CONTROLS -->
+    <div id="hostPanel" class="card" style="display:none">
+      <div class="row" style="justify-content:space-between">
+        <div class="row">
+          <button class="btn" id="drawBtn" onclick="hostDrawBall()">🎲 Draw Ball</button>
+          <button class="btn btn-sec" id="autoBtn" onclick="toggleAutoDraw()">▶️ Auto (4s)</button>
+          <label class="pill" style="cursor:pointer"><input type="checkbox" id="mysteryChk" checked onchange="toggleSetting('mysteryReveal',this.checked)" /> 🎭 Mystery Reveal</label>
+          <label class="pill" style="cursor:pointer"><input type="checkbox" id="halftimeChk" checked onchange="toggleSetting('halftimeBonus',this.checked)" /> ⚡ Ball #45 Jackpot</label>
+        </div>
+        <div class="row">
+          <button class="btn btn-sec btn-sm" onclick="printMasterSheet()">🖨️ Master Sheet</button>
+          <button class="btn btn-sec btn-sm" onclick="openTimelineModal()">⏳ Timeline</button>
+          <button class="btn btn-sec btn-sm" onclick="hostRematch(true)">🔄 Rematch (Same)</button>
+          <button class="btn btn-sec btn-sm" onclick="hostRematch(false)">🆕 Fresh Tickets</button>
+        </div>
+      </div>
+    </div>
 
-      let customNicks = {}, customPrizeNames = {};
-      try { customNicks = JSON.parse(localStorage.getItem(NICKS_KEY) || "{}"); } catch (_) {}
-      let peer = null, isHost = false, hostConn = null, clientConns = new Map();
-      let myUid = localStorage.getItem("digital_tambola_uid") || ("u_" + Math.random().toString(36).slice(2, 10));
-      localStorage.setItem("digital_tambola_uid", myUid);
+    <div class="grid2">
+      <!-- LEFT: CALLER + TICKETS -->
+      <div>
+        <div class="card">
+          <div class="caller-box">
+            <div id="ballOrb" class="orb">--</div>
+            <div style="flex:1">
+              <div style="font-weight:800;font-size:1.05rem" id="ballText">Waiting for first ball...</div>
+              <div style="font-size:.82rem;color:var(--muted)" id="ballCountText">Drawn: 0 / 90</div>
+              <div class="last5" id="last5Box"></div>
+            </div>
+            <button class="btn btn-sec btn-sm" onclick="speakCurrentBall()">🔁 Repeat</button>
+          </div>
+        </div>
 
-      let myName = "Player", myAvatar = "😎", myPhotoAvatar = "", victorySelfieData = "", myLuckyNum = 0, eventName = "Digital Swami", welcomeMsg = "", pinnedNotice = "";
-      let roomCode = "", roomPin = "", roomLocked = false, roundNumber = 1, maxRounds = 0, maxBalls = 90, gameStarted = false;
-      let calledNumbers = [], calledSet = new Set(), enabledPrizes = [...DEFAULT_ENABLED_PRIZES], mysteryPrizeKey = "", customPatternCells = [[0,0],[0,8],[1,4],[2,0],[2,8]];
-      let bogeyLockEnabled = false, manualVerifyEnabled = false, hardcoreManual = false, keepSameTickets = false, teamModeEnabled = false, autoNextEnabled = false, autoClaimEnabled = false, tieSplitEnabled = false, powerUpsEnabled = false, goldenBallEnabled = true, vipTicketEnabled = true, goldenLineEnabled = true, doubleDrawEnabled = false, suddenDeathEnabled = false, swapAt30Enabled = false, hotPotatoEnabled = false, speedEscEnabled = false, memoryFlashEnabled = false, graceEnabled = false, shakeDrawEnabled = false, colorBallsEnabled = false, coinSfxEnabled = false, remainingOnlyFilter = false, silentFlashMode = false, mixVoiceMode = false;
-      let botSpeedMs = 900, ticketPrice = 0, bogeyLockedUntil = 0, claimGraceUntil = 0, bogeyTimerId = null, autoNextTimer = null, lobbyCountdownTimer = null, stopwatchTimer = null, roundStartTime = 0;
-      let hasBogeyShield = false, rerollUsed = false, myLives = 5, winStreak = 0, ticketScale = 1, vipTicketIdx = -1, goldenLineIdx = -1, activeTabIdx = -1, dabberStamp = "", hotPotatoHolder = "", targetNumbers = [], roundWinsByUid = {}, cleanSweepAwarded = new Set();
-      let claims = {}, claimUids = {}, claimBallIdx = {}, seriesScores = {}, players = {}, playerFullHouseLeft = {}, teamScores = { alpha: 0, beta: 0 }, aiBots = [], pendingVerifyQueue = [], auditLog = [], roundLedger = [], myTickets = [], myMarked = [], myTicketCount = 1, isSpectator = false, readySince = {}, oneLeftNotified = new Set();
-      let autoMark = true, voiceOn = true, sfxOn = true, reactSfxOn = true, popupsOn = true, beatOn = false, voiceRate = 1.0, voicePitch = 1.0, currentLang = "en", selectedVoiceURI = "", customWinAudioUrl = "";
-      let autoDrawTimer = null, popupTimer = null, pingTimer = null, beatTimer = null, lastClaimRequestAt = 0, deferredInstallPrompt = null, voiceCmdRec = null;
+        <!-- TICKET TOOLS: FINDER + DABBER + AUTO-MARK -->
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <div class="row">
+              <input id="findNumInput" type="number" min="1" max="90" placeholder="🔍 Find #" style="width:92px;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink)" oninput="findTicketNumber(this.value)" />
+              <select id="dabberSel" class="btn-sec btn-sm" onchange="dabberEmoji=this.value">
+                <option value="">✓ Solid</option><option value="⭐">⭐ Star</option><option value="❤️">❤️ Heart</option><option value="🪙">🪙 Coin</option>
+              </select>
+            </div>
+            <label class="pill" style="cursor:pointer"><input type="checkbox" id="autoMarkChk" checked onchange="autoMark=this.checked" /> Auto-Mark</label>
+          </div>
+          <div class="tabs" id="ticketTabs"></div>
+          <div id="ticketsWrap"></div>
+        </div>
+      </div>
 
-      const $ = (id) => document.getElementById(id);
-      const showToast = (msg) => { const el = $("globalToast"); el.textContent = msg; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2600); };
-      const prizeLabel = (k) => (mysteryPrizeKey === k && !claims[k]) ? "❓ Mystery" : (customPrizeNames[k] || I18N[currentLang].prizes[k] || k);
-      const getPhrase = (n) => { let base = customNicks[n] || (currentLang === "te" && TELUGU_RHYMES[n]) || DEFAULT_PHRASES[n] || `Number ${n}`; if (calledNumbers.length > 0 && calledNumbers.length % 10 === 0) base += " 😄 గట్టిగా చూడండి!"; return base; };
+      <!-- RIGHT: MASTER BOARD + PRIZES + CHAT -->
+      <div>
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <strong>📋 Master Board (1–90)</strong>
+            <label class="pill" style="cursor:pointer"><input type="checkbox" id="remOnlyChk" onchange="renderBoard()" /> Remaining Only</label>
+          </div>
+          <div id="masterBoard" class="board"></div>
+        </div>
 
-      window.addEventListener("scroll", () => { $("floatingBallPill").classList.toggle("show", !$("gameSection").classList.contains("hidden") && window.scrollY > 220 && calledNumbers.length > 0); }, { passive: true });
-      document.addEventListener("visibilitychange", () => { if (!document.hidden) document.title = "Digital Tambola (Housie) V24 Ultimate"; });
-      window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; $("installPwaBtn").classList.remove("hidden"); });
-      $("installPwaBtn").onclick = async () => { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; $("installPwaBtn").classList.add("hidden"); };
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <strong>🏆 Prizes & Claims</strong>
+            <button class="btn btn-sec btn-sm" onclick="openTimelineModal()">⏳ Timeline</button>
+          </div>
+          <div id="prizesList"></div>
+        </div>
 
-      let lastShakeAt = 0;
-      window.addEventListener("devicemotion", (e) => { if (!isHost || !shakeDrawEnabled || $("gameSection").classList.contains("hidden")) return; const acc = e.accelerationIncludingGravity; if (!acc) return; if (Math.abs(acc.x || 0) + Math.abs(acc.y || 0) + Math.abs(acc.z || 0) > 32 && Date.now() - lastShakeAt > 1800) { lastShakeAt = Date.now(); hostDrawNext(); } });
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <strong>💬 Room Chat <small style="color:var(--muted);font-weight:400">(tap name to mute)</small></strong>
+            <span id="mutedBar" class="pill" style="display:none;cursor:pointer" onclick="clearMutes()"></span>
+          </div>
+          <div id="chatBox" class="chat-box"></div>
+          <div class="row" style="margin-bottom:6px">
+            <button class="btn btn-sec btn-sm" onclick="sendEmoji('🎉')">🎉</button>
+            <button class="btn btn-sec btn-sm" onclick="sendEmoji('🔥')">🔥</button>
+            <button class="btn btn-sec btn-sm" onclick="sendEmoji('👏')">👏</button>
+            <button class="btn btn-sec btn-sm" onclick="sendEmoji('🍀')">🍀</button>
+            <button class="btn btn-sec btn-sm" onclick="sendChat('1 Left! 😱')">1 Left!</button>
+          </div>
+          <div class="row">
+            <input id="chatInput" style="flex:1;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--ink)" placeholder="Say something..." onkeydown="if(event.key==='Enter')sendChat()" />
+            <button class="btn btn-sm" onclick="sendChat()">Send</button>
+          </div>
+        </div>
 
-      function startStopwatch() { clearInterval(stopwatchTimer); roundStartTime = Date.now(); stopwatchTimer = setInterval(() => { const sec = Math.floor((Date.now() - roundStartTime) / 1000); $("stopwatchBadge").textContent = `⏱️ ${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`; }, 1000); }
+        <div class="card">
+          <strong>🏅 Scoreboard</strong>
+          <div id="scoreList" style="margin-top:6px;font-size:.85rem"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-      $("avatarPhotoInput").onchange = (e) => { const f = e.target.files[0]; if (!f) return; const img = new Image(), r = new FileReader(); r.onload = () => img.src = r.result; img.onload = () => { const c = document.createElement("canvas"); c.width = 48; c.height = 48; c.getContext("2d").drawImage(img, 0, 0, 48, 48); myPhotoAvatar = c.toDataURL("image/jpeg", 0.7); showToast("📸 Photo set!"); }; r.readAsDataURL(f); };
-      function saveRecentRoom(code) { if (!code) return; let l = []; try { l = JSON.parse(localStorage.getItem(RECENT_ROOMS_KEY) || "[]"); } catch (_) {} l = [code, ...l.filter((c) => c !== code)].slice(0, 3); localStorage.setItem(RECENT_ROOMS_KEY, JSON.stringify(l)); renderRecentRooms(); }
-      function renderRecentRooms() { let l = []; try { l = JSON.parse(localStorage.getItem(RECENT_ROOMS_KEY) || "[]"); } catch (_) {} const bar = $("recentRoomsBar"); bar.innerHTML = l.length ? `<span style="font-size:0.72rem; color:var(--muted);">Recent:</span>` : ""; l.forEach((c) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-sm btn-ghost"; b.textContent = c; b.onclick = () => $("roomCodeInput").value = c; bar.appendChild(b); }); }
-      renderRecentRooms();
+<!-- TIMELINE / RESULTS MODAL -->
+<div id="timelineModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <h3 style="margin:0">⏳ Round Winner Timeline</h3>
+      <button class="btn btn-sec btn-sm" onclick="document.getElementById('timelineModal').classList.remove('open')">✕</button>
+    </div>
+    <div id="timelineBody"></div>
+  </div>
+</div>
 
-      $("savePresetBtn").onclick = () => { localStorage.setItem(PRESET_KEY, JSON.stringify({ hostName: $("hostNameInput").value, tickets: $("hostTicketCount").value, bots: $("hostBotsSelect").value, ballMode: $("hostBallModeSelect").value, pin: $("hostPinInput").value, rounds: $("hostRoundsSelect").value, price: $("hostTicketPrice").value, event: $("hostEventInput").value, enabledPrizes, customPrizeNames })); showToast("💾 Preset saved!"); };
-      $("loadPresetBtn").onclick = () => { try { const p = JSON.parse(localStorage.getItem(PRESET_KEY) || "null"); if (!p) return showToast("No preset!"); if (p.hostName) $("hostNameInput").value = p.hostName; if (p.tickets) $("hostTicketCount").value = p.tickets; if (p.bots) $("hostBotsSelect").value = p.bots; if (p.ballMode) $("hostBallModeSelect").value = p.ballMode; if (p.pin !== undefined) $("hostPinInput").value = p.pin; if (p.rounds) $("hostRoundsSelect").value = p.rounds; if (p.price !== undefined) $("hostTicketPrice").value = p.price; if (p.event) $("hostEventInput").value = p.event; if (Array.isArray(p.enabledPrizes)) enabledPrizes = p.enabledPrizes; if (p.customPrizeNames) customPrizeNames = p.customPrizeNames; renderHostPrizeConfig(); showToast("📂 Preset loaded!"); } catch (_) {} };
+<!-- PRINTABLE CALLER MASTER SHEET -->
+<div id="printArea"></div>
 
-      const getStats = () => { try { return JSON.parse(localStorage.getItem(STATS_KEY)) || { rounds: 0, wins: 0, fullHouses: 0, pts: 0, fastClaims: 0, fullSheets: 0, hof: [], hotNums: {} }; } catch (_) { return { rounds: 0, wins: 0, fullHouses: 0, pts: 0, fastClaims: 0, fullSheets: 0, hof: [], hotNums: {} }; } };
-      function updateStats(p) { const s = getStats(); Object.keys(p).forEach((k) => { if (k !== "hof" && k !== "hotNums") s[k] = (s[k] || 0) + p[k]; }); localStorage.setItem(STATS_KEY, JSON.stringify(s)); }
-      function trackHotNum(n) { const s = getStats(); s.hotNums = s.hotNums || {}; s.hotNums[n] = (s.hotNums[n] || 0) + 1; localStorage.setItem(STATS_KEY, JSON.stringify(s)); }
-      function recordHallOfFame(pts) { if (!pts) return; const s = getStats(); s.hof = [...(s.hof || []), { name: myName, pts, date: new Date().toLocaleDateString() }].sort((a, b) => b.pts - a.pts).slice(0, 10); localStorage.setItem(STATS_KEY, JSON.stringify(s)); }
-      function renderStatsModal() {
-        const s = getStats();
-        $("statsBody").innerHTML = `<div class="lb-row"><span>🎲 Rounds</span><span>${s.rounds}</span></div><div class="lb-row"><span>🏆 Wins</span><span>${s.wins}</span></div><div class="lb-row"><span>👑 Full Houses</span><span>${s.fullHouses}</span></div><div class="lb-row"><span>⭐ Points</span><span>${s.pts}</span></div>`;
-        const hot = Object.entries(s.hotNums || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
-        $("hotNumsBody").innerHTML = hot.length ? hot.map(([n, c]) => `<span class="log-chip">🎱 ${n} (${c}×)</span>`).join("") : "None yet.";
-        const b = [{ l: "👑 First FH", ok: s.fullHouses >= 1 }, { l: "🔥 Hat-Trick", ok: s.wins >= 3 }, { l: "⚡ Speed", ok: s.fastClaims >= 1 }, { l: "🃏 Full Sheet", ok: s.fullSheets >= 1 }];
-        $("badgesBody").innerHTML = b.map((x) => `<span class="badge" style="opacity:${x.ok ? 1 : 0.4}">${x.ok ? "✅" : "🔒"} ${x.l}</span>`).join("");
-        $("hofBody").innerHTML = (s.hof || []).length ? s.hof.map((h, i) => `<div class="lb-row"><span>#${i + 1} ${h.name}</span><span>${h.pts} pts (${h.date})</span></div>`).join("") : `<div style="font-size:0.76rem; color:var(--muted);">Play a round!</div>`;
-      }
-      $("myStatsBtn").onclick = () => { renderStatsModal(); $("statsModal").classList.add("open"); };
-      $("closeStatsBtn").onclick = () => $("statsModal").classList.remove("open");
-      $("resetStatsBtn").onclick = () => { localStorage.removeItem(STATS_KEY); renderStatsModal(); };
+<script>
+// === UTILITIES ===
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let actx = null, audioMuted = false;
+function ensureAudio(){
+  if(audioMuted) return null;
+  try{
+    if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    return actx;
+  }catch{return null;}
+}
+function playTone(freq=660,dur=0.12,type='sine',vol=0.14){
+  const c=ensureAudio(); if(!c) return;
+  try{
+    const o=c.createOscillator(), g=c.createGain();
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(); o.stop(c.currentTime+dur);
+  }catch{}
+}
+function playDrumroll(ms=1450){
+  const c=ensureAudio(); if(!c) return;
+  const steps=Math.floor(ms/95);
+  for(let i=0;i<steps;i++) setTimeout(()=>playTone(130+i*12,0.06,'triangle',0.11),i*95);
+}
+function playFanfare(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.2,'triangle',0.16),i*90)); }
+function playBogey(){ playTone(180,0.3,'sawtooth',0.14); }
 
-      $("scratchOpenBtn").onclick = () => { const today = new Date().toISOString().slice(0, 10), box = $("scratchBox"); if (localStorage.getItem(SCRATCH_KEY) === today) { box.classList.add("revealed"); box.textContent = "✅ Claimed today!"; } else { box.classList.remove("revealed"); box.textContent = "✨ TAP TO SCRATCH! ✨"; box.onclick = () => { if (localStorage.getItem(SCRATCH_KEY) === today) return; const b = [20, 30, 40, 50][Math.floor(Math.random() * 4)]; localStorage.setItem(SCRATCH_KEY, today); updateStats({ pts: b }); box.classList.add("revealed"); box.textContent = `🎉 +${b} BONUS PTS!`; fireConfetti(); }; } $("scratchModal").classList.add("open"); };
-      $("closeScratchBtn").onclick = () => $("scratchModal").classList.remove("open");
-      $("dailyWheelBtn").onclick = () => { const today = new Date().toISOString().slice(0, 10); if (localStorage.getItem(DAILY_WHEEL_KEY) === today) return showToast("🎡 Used today!"); localStorage.setItem(DAILY_WHEEL_KEY, today); const b = [15, 25, 35, 50][Math.floor(Math.random() * 4)]; updateStats({ pts: b }); fireConfetti(); showToast(`🎡 Daily Spin: +${b} Pts!`); };
+// === TAMBOLA 9x3 TICKET GENERATOR (GUARANTEED VALID) ===
+function genTicket(){
+  const cols=Array(9).fill(1); let rem=6;
+  while(rem>0){const i=Math.floor(Math.random()*9); if(cols[i]<3){cols[i]++;rem--;}}
+  let grid=null;
+  for(let tries=0;tries<200;tries++){
+    const g=[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]];
+    const rowCnt=[0,0,0];
+    const order=[0,1,2,3,4,5,6,7,8].sort((a,b)=>cols[b]-cols[a]);
+    let ok=true;
+    for(const c of order){
+      const avail=[0,1,2].filter(r=>rowCnt[r]<5).sort((a,b)=>rowCnt[a]-rowCnt[b]+(Math.random()-.5));
+      if(avail.length<cols[c]){ok=false;break;}
+      for(let k=0;k<cols[c];k++){g[avail[k]][c]=1;rowCnt[avail[k]]++;}
+    }
+    if(ok && rowCnt.every(v=>v===5)){grid=g;break;}
+  }
+  if(!grid) return genTicket();
+  for(let c=0;c<9;c++){
+    const min=c===0?1:c*10, max=c===8?90:c*10+9, pool=[];
+    for(let n=min;n<=max;n++) pool.push(n);
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    const picked=pool.slice(0,cols[c]).sort((a,b)=>a-b);
+    let idx=0;
+    for(let r=0;r<3;r++) if(grid[r][c]) grid[r][c]=picked[idx++];
+  }
+  return grid;
+}
 
-      function applyRoomTheme(theme) { document.body.dataset.theme = theme; document.body.classList.toggle("dark-mode", theme === "dark"); $("roomThemeSelect").value = theme; $("darkModeBtn").textContent = theme === "dark" ? "☀️" : "🌙"; localStorage.setItem(ROOM_THEME_KEY, theme); }
-      applyRoomTheme(localStorage.getItem(ROOM_THEME_KEY) || "paper");
-      $("autoNightChk").onchange = () => { if ($("autoNightChk").checked && new Date().getHours() >= 19) applyRoomTheme("dark"); };
-      $("roomThemeSelect").onchange = (e) => applyRoomTheme(e.target.value);
-      $("darkModeBtn").onclick = () => applyRoomTheme(document.body.dataset.theme === "dark" ? "paper" : "dark");
-      $("compactBtn").onclick = () => document.body.classList.toggle("compact-mode");
-      $("thumbModeBtn").onclick = () => document.body.classList.toggle("thumb-mode");
-      $("tvModeBtn").onclick = () => document.body.classList.toggle("tv-mode");
-      $("touchLockBtn").onclick = () => { document.body.classList.toggle("touch-locked"); $("touchLockBtn").textContent = document.body.classList.contains("touch-locked") ? "🔒 Locked" : "🔓 UI"; };
-      $("silentFlashBtn").onclick = () => { silentFlashMode = !silentFlashMode; voiceOn = !silentFlashMode; sfxOn = !silentFlashMode; $("silentFlashBtn").textContent = silentFlashMode ? "🤫 ON" : "🤫"; };
-      $("mixVoiceBtn").onclick = () => { mixVoiceMode = !mixVoiceMode; $("mixVoiceBtn").textContent = mixVoiceMode ? "🌐 Mix: ON" : "🌐 Mix: OFF"; };
-      $("fontPlusBtn").onclick = () => { ticketScale = Math.min(1.35, +(ticketScale + 0.1).toFixed(2)); document.documentElement.style.setProperty("--ticket-scale", ticketScale); };
-      $("fontMinusBtn").onclick = () => { ticketScale = Math.max(0.8, +(ticketScale - 0.1).toFixed(2)); document.documentElement.style.setProperty("--ticket-scale", ticketScale); };
-      $("ticketColorInput").oninput = (e) => document.documentElement.style.setProperty("--custom-accent", e.target.value);
-      $("dabberSelect").onchange = (e) => { dabberStamp = e.target.value; renderTicket(); };
-      const updateTicketContainerClasses = () => $("ticketContainer").className = `ticket-theme-${$("ticketThemeSelect").value} ${$("frameSelect").value} ${$("textureSelect").value}`;
-      $("ticketThemeSelect").onchange = updateTicketContainerClasses;
-      $("frameSelect").onchange = (e) => { const pts = getStats().pts, v = e.target.value; if ((v === "frame-fire" && pts < 50) || (v === "frame-diamond" && pts < 150) || (v === "frame-royal" && pts < 300)) { e.target.value = ""; return showToast("🔒 Earn more pts!"); } updateTicketContainerClasses(); };
-      $("textureSelect").onchange = updateTicketContainerClasses;
-      $("festivalSelect").onchange = (e) => { const l = $("festivalLayer"); l.innerHTML = ""; const ic = { sankranti: "🪁", diwali: "🪔", winter: "❄️", cricket: "🏏" }[e.target.value]; if (!ic) return; for (let i = 0; i < 12; i++) { const sp = document.createElement("span"); sp.className = "fest-drop"; sp.textContent = ic; sp.style.left = Math.random() * 96 + "vw"; sp.style.animationDuration = (5 + Math.random() * 6) + "s"; sp.style.animationDelay = (-Math.random() * 6) + "s"; l.appendChild(sp); } };
+// === GAME STATE ===
+const PRIZE_DEFS = [
+  {id:'jaldi5', name:'⚡ Jaldi 5', pts:20},
+  {id:'top', name:'⬆️ Top Line', pts:25},
+  {id:'mid', name:'➡️ Middle Line', pts:25},
+  {id:'bot', name:'⬇️ Bottom Line', pts:25},
+  {id:'corners', name:'🔲 Four Corners', pts:25},
+  {id:'bookends', name:'📖 Bookends (1st & Last)', pts:25},
+  {id:'full', name:'👑 Full House', pts:50}
+];
 
-      let audioCtx = null;
-      const ensureAudio = () => { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); };
-      function playChime(type = "draw") {
-        if ((type === "react" && !reactSfxOn) || (type !== "react" && !sfxOn)) return;
-        if (type === "win" && customWinAudioUrl) { try { new Audio(customWinAudioUrl).play(); return; } catch (_) {} }
-        try {
-          ensureAudio(); const now = audioCtx.currentTime;
-          const tone = (f, s, d, w = "sine", v = 0.14) => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = w; o.frequency.setValueAtTime(f, s); g.gain.setValueAtTime(v, s); g.gain.exponentialRampToValueAtTime(0.001, s + d); o.connect(g); g.connect(audioCtx.destination); o.start(s); o.stop(s + d + 0.01); };
-          if (type === "win" || type === "fanfare") { tone(523, now, 0.12, "triangle", 0.16); tone(659, now + 0.1, 0.12, "triangle", 0.16); tone(784, now + 0.2, 0.25, "triangle", 0.18); }
-          else if (type === "heartbeat") { tone(65, now, 0.12, "sine", 0.22); tone(58, now + 0.18, 0.15, "sine", 0.18); }
-          else if (type === "whistle") { tone(2400, now, 0.18, "sine", 0.14); tone(2800, now + 0.2, 0.28, "sine", 0.16); }
-          else if (type === "coin") tone(1200, now, 0.05, "square", 0.08);
-          else if (type === "drumroll") { for (let i = 0; i < 8; i++) tone(120 + (i % 2) * 20, now + i * 0.07, 0.06, "triangle", 0.14); }
-          else if (type === "bell") tone(880, now, 0.35, "sine", 0.18);
-          else if (type === "react") tone(920, now, 0.08, "triangle", 0.08);
-          else if (type === "oneleft") { tone(987, now, 0.09, "sine", 0.15); tone(1174, now + 0.11, 0.14, "sine", 0.15); }
-          else if (type === "target") { tone(1046, now, 0.1, "triangle", 0.18); tone(1318, now + 0.1, 0.18, "triangle", 0.18); }
-          else if (type === "bogey") { tone(190, now, 0.15, "sawtooth", 0.12); tone(140, now + 0.14, 0.2, "sawtooth", 0.12); }
-          else tone(680, now, 0.12, "sine", 0.1);
-        } catch (_) {}
-      }
-      const fireConfetti = () => { if (window.confetti) confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } }); };
-      $("customChimeInput").onchange = (e) => { const f = e.target.files[0]; if (f) { customWinAudioUrl = URL.createObjectURL(f); showToast("🔊 Custom chime set!"); } };
-      $("beatToggleBtn").onclick = () => { beatOn = !beatOn; $("beatToggleBtn").textContent = beatOn ? "🎵 ON" : "🎵"; clearInterval(beatTimer); if (beatOn) { let s = 0, n = [130.8, 164.8, 196, 246.9]; beatTimer = setInterval(() => { if (!beatOn) return; try { ensureAudio(); const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.setValueAtTime(n[s++ % 4], audioCtx.currentTime); g.gain.setValueAtTime(0.03, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.24); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.25); } catch (_) {} }, 420); } };
-      const populateVoices = () => { if (!("speechSynthesis" in window)) return; const sel = $("voiceSelect"); sel.innerHTML = `<option value="">🎙️ Voice</option>`; window.speechSynthesis.getVoices().slice(0, 25).forEach((v) => { const o = document.createElement("option"); o.value = v.voiceURI; o.textContent = `${v.name.slice(0, 12)} (${v.lang})`; sel.appendChild(o); }); };
-      if ("speechSynthesis" in window) { populateVoices(); window.speechSynthesis.onvoiceschanged = populateVoices; }
-      $("voiceSelect").onchange = (e) => selectedVoiceURI = e.target.value;
-      $("voicePitchRange").oninput = (e) => voicePitch = Number(e.target.value) || 1.0;
-      function speakText(txt, lang) { if (!voiceOn || !("speechSynthesis" in window)) return; try { const u = new SpeechSynthesisUtterance(txt); u.lang = lang; u.rate = voiceRate; u.pitch = voicePitch; if (selectedVoiceURI) { const v = window.speechSynthesis.getVoices().find((x) => x.voiceURI === selectedVoiceURI); if (v) u.voice = v; } window.speechSynthesis.speak(u); } catch (_) {} }
-      function speakNumber(num) { if (!voiceOn || !("speechSynthesis" in window) || !num) return; window.speechSynthesis.cancel(); let lang = mixVoiceMode ? ["en", "te", "hi"][calledNumbers.length % 3] : currentLang; speakText(lang === "te" ? (TELUGU_RHYMES[num] || `నంబర్ ${num}`) : lang === "hi" ? `नंबर ${num}` : (DEFAULT_PHRASES[num] || `Number ${num}`), lang === "te" ? "te-IN" : lang === "hi" ? "hi-IN" : "en-IN"); }
-      $("repeatBallBtn").onclick = () => { if (calledNumbers.length) speakNumber(calledNumbers[calledNumbers.length - 1]); };
+let peer=null, isHost=false, isOnline=false, myId='local', conns=[];
+let hostConn=null, autoTimer=null, isRevealing=false, autoMark=true, dabberEmoji='';
+let myTickets=[], activeTab='all', markedSet=new Set(), bogeyUntil=0, mutedPeers=new Set();
+let state = createFreshState();
 
-      document.querySelectorAll(".te-talk-btn").forEach((b) => b.onclick = () => { speakText(b.dataset.te, "te-IN"); broadcast({ type: "SPEAK_TELUGU", text: b.dataset.te }); });
+function createFreshState(){
+  return {
+    roomCode:'', phase:'lobby', drawn:[], claims:{}, scores:{}, players:{},
+    prizes: PRIZE_DEFS.map(p=>({...p})), timeline:[], halftimeAwarded:false,
+    settings:{mysteryReveal:true, halftimeBonus:true, lang:'en'}
+  };
+}
 
-      $("voiceCmdBtn").onclick = () => { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return showToast("Unsupported."); if (voiceCmdRec) { voiceCmdRec.stop(); voiceCmdRec = null; $("voiceCmdBtn").textContent = "🎤"; return; } voiceCmdRec = new SR(); voiceCmdRec.continuous = true; voiceCmdRec.lang = "en-IN"; voiceCmdRec.onresult = (e) => { const t = e.results[e.results.length - 1][0].transcript.toLowerCase(); if (t.includes("draw") || t.includes("next") || t.includes("ball")) hostDrawNext(); }; voiceCmdRec.onend = () => { if (voiceCmdRec) try { voiceCmdRec.start(); } catch (_) {} }; voiceCmdRec.start(); $("voiceCmdBtn").textContent = "🎤 ON"; };
-      $("micChatBtn").onclick = () => { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return showToast("Unsupported."); const rec = new SR(); rec.lang = currentLang === "te" ? "te-IN" : currentLang === "hi" ? "hi-IN" : "en-IN"; rec.onresult = (e) => $("chatInput").value = e.results[0][0].transcript; rec.start(); showToast("🎙️ Speak now..."); };
-      let mediaRec = null, recChunks = [];
-      $("recVoiceBtn").onclick = async () => { if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); $("recVoiceBtn").textContent = "🎙️"; return; } try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); mediaRec = new MediaRecorder(st); recChunks = []; mediaRec.ondataavailable = (e) => recChunks.push(e.data); mediaRec.onstop = () => { st.getTracks().forEach((t) => t.stop()); const r = new FileReader(); r.onloadend = () => { new Audio(r.result).play(); broadcast({ type: "VOICE_CLIP", dataUrl: r.result }); }; r.readAsDataURL(new Blob(recChunks, { type: "audio/webm" })); }; mediaRec.start(); $("recVoiceBtn").textContent = "⏹️"; setTimeout(() => { if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); $("recVoiceBtn").textContent = "🎙️"; } }, 3500); } catch (_) { showToast("Mic needed!"); } };
+function setTheme(t){document.documentElement.setAttribute('data-theme',t==='cream'?'':t);}
+function setLang(l){state.settings.lang=l; if(isHost) broadcastSync();}
+function toggleMuteAudio(){audioMuted=!audioMuted; document.getElementById('audioBtn').textContent=audioMuted?'🔇':'🔊';}
+function toggleSetting(k,v){state.settings[k]=v; if(isHost) broadcastSync();}
 
-      /* VICTORY SELFIE */
-      let selfieStream = null;
-      $("selfieBtn").onclick = async () => {
-        try { selfieStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } }); $("selfieVideo").srcObject = selfieStream; $("selfieModal").classList.add("open"); }
-        catch (_) { showToast("Camera permission needed for Selfie!"); }
-      };
-      $("snapSelfieBtn").onclick = () => {
-        const v = $("selfieVideo"), c = document.createElement("canvas"); c.width = 120; c.height = 120;
-        c.getContext("2d").drawImage(v, 0, 0, 120, 120); victorySelfieData = c.toDataURL("image/jpeg", 0.8);
-        if (selfieStream) selfieStream.getTracks().forEach((t) => t.stop());
-        $("selfieModal").classList.remove("open"); showToast("📸 Selfie attached to Certificate PNG!");
-      };
-      $("closeSelfieBtn").onclick = () => { if (selfieStream) selfieStream.getTracks().forEach((t) => t.stop()); $("selfieModal").classList.remove("open"); };
+// === PEERJS & ROOM SETUP ===
+function makeCode(){return 'TMB-'+Math.floor(1000+Math.random()*9000);}
 
-      const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-      function generateTambolaTicket() {
-        const colsTotal = maxBalls === 60 ? 6 : 9, perRow = maxBalls === 60 ? 4 : 5;
-        for (let a = 0; a < 50; a++) {
-          const grid = Array.from({ length: 3 }, () => Array(colsTotal).fill(0)), colC = Array(colsTotal).fill(0);
-          for (let r = 0; r < 3; r++) { const cols = shuffle(Array.from({ length: colsTotal }, (_, i) => i)); let p = 0; for (const c of cols) if (p < perRow && r === 2 && colC[c] === 0) { grid[r][c] = 1; colC[c]++; p++; } for (const c of cols) if (p < perRow && grid[r][c] === 0 && colC[c] < 3) { grid[r][c] = 1; colC[c]++; p++; } }
-          if (colC.some((c) => c === 0) || grid.some((r) => r.filter(Boolean).length !== perRow)) continue;
-          for (let c = 0; c < colsTotal; c++) { const min = c === 0 ? 1 : c * 10, max = (c === colsTotal - 1) ? maxBalls : c * 10 + 9, pool = []; for (let n = min; n <= max; n++) pool.push(n); const chosen = shuffle(pool).slice(0, colC[c]).sort((x, y) => x - y); let idx = 0; for (let r = 0; r < 3; r++) if (grid[r][c] === 1) grid[r][c] = chosen[idx++]; }
-          return grid;
-        }
-        return generateTambolaTicket();
-      }
-      function generateFullSheet6Tickets() {
-        if (maxBalls === 60) return Array.from({ length: 6 }, () => generateTambolaTicket());
-        for (let a = 0; a < 50; a++) {
-          const colPools = Array.from({ length: 9 }, (_, c) => { const min = c === 0 ? 1 : c * 10, max = c === 8 ? 90 : c * 10 + 9, arr = []; for (let n = min; n <= max; n++) arr.push(n); return shuffle(arr); });
-          const counts = Array.from({ length: 6 }, () => Array(9).fill(1)), rowTotals = Array(6).fill(9); let ok = true;
-          for (let c = 0; c < 9; c++) { let rem = colPools[c].length - 6, g = 0; while (rem > 0 && g++ < 100) { const cand = [0,1,2,3,4,5].filter((t) => counts[t][c] < 3 && rowTotals[t] < 15).sort((x, y) => rowTotals[x] - rowTotals[y]); if (!cand.length) { ok = false; break; } const p = cand[Math.floor(Math.random() * Math.min(3, cand.length))]; counts[p][c]++; rowTotals[p]++; rem--; } if (!ok) break; }
-          if (!ok || rowTotals.some((s) => s !== 15)) continue;
-          const tickets = []; let vAll = true;
-          for (let t = 0; t < 6; t++) { const grid = Array.from({ length: 3 }, () => Array(9).fill(0)), rRem = [5,5,5], colsO = [0,1,2,3,4,5,6,7,8].sort((x, y) => counts[t][y] - counts[t][x]); let tOk = true; for (const c of colsO) { const need = counts[t][c], rAv = [0,1,2].filter((r) => rRem[r] > 0).sort((x, y) => rRem[y] - rRem[x]); if (rAv.length < need) { tOk = false; break; } const nums = colPools[c].splice(0, need).sort((x, y) => x - y); rAv.slice(0, need).sort((x, y) => x - y).forEach((r, idx) => { grid[r][c] = nums[idx]; rRem[r]--; }); } if (!tOk || !isValidTambolaTicket(grid)) { vAll = false; break; } tickets.push(grid); }
-          if (vAll) return tickets;
-        }
-        return Array.from({ length: 6 }, () => generateTambolaTicket());
-      }
-      function isValidTambolaTicket(g) {
-        if (!Array.isArray(g) || g.length !== 3) return false;
-        const cols = g[0].length, perRow = cols === 6 ? 4 : 5, seen = new Set(); let tot = 0;
-        for (let r = 0; r < 3; r++) { if (!Array.isArray(g[r]) || g[r].length !== cols) return false; let rc = 0; for (let c = 0; c < cols; c++) { const v = g[r][c]; if (v === 0) continue; if (!Number.isInteger(v) || v < 1 || v > maxBalls || seen.has(v)) return false; seen.add(v); rc++; tot++; } if (rc !== perRow) return false; }
-        return tot === perRow * 3;
-      }
-      function generateTicketSet(count) {
-        if (count === 0) { myTickets = []; myMarked = []; return; }
-        myTickets = count === 6 ? generateFullSheet6Tickets() : Array.from({ length: count }, () => generateTambolaTicket());
-        if (count === 6) updateStats({ fullSheets: 1 });
-        vipTicketIdx = vipTicketEnabled ? Math.floor(Math.random() * myTickets.length) : -1;
-        activeTabIdx = -1; myMarked = myTickets.map(() => new Set()); readySince = {}; oneLeftNotified.clear(); autoMarkAllCalled(); savePlayerBackup();
-      }
-      function savePlayerBackup() { if (roomCode && myTickets.length) localStorage.setItem(PLAYER_BACKUP_KEY, JSON.stringify({ roomCode, roundNumber, myTickets, myMarked: myMarked.map((s) => [...s]) })); }
-      function autoMarkAllCalled() { if (!autoMark || hardcoreManual) return; myTickets.forEach((g, idx) => g.forEach((row) => row.forEach((n) => { if (n > 0 && calledSet.has(n)) myMarked[idx].add(n); }))); savePlayerBackup(); }
+function hostRoom(online){
+  isHost=true; isOnline=online;
+  const name=(document.getElementById('nameInput').value||'Host').trim().slice(0,20);
+  const tCount=+document.getElementById('tktCountSel').value;
+  const bots=+document.getElementById('botCountSel').value;
+  state=createFreshState();
+  state.roomCode=makeCode();
+  myId=online?state.roomCode:'host-local';
+  initMyTickets(tCount);
+  state.players[myId]={name, tickets:myTickets, isBot:false};
+  state.scores[myId]=0;
+  for(let b=1;b<=bots;b++){
+    const bid='bot-'+b, bTkts=[genTicket(),genTicket()];
+    state.players[bid]={name:`🤖 Bot ${b}`, tickets:bTkts, isBot:true};
+    state.scores[bid]=0;
+  }
+  if(!online){enterGame();return;}
+  document.getElementById('lobbyStatus').textContent='Starting online room...';
+  peer=new Peer(state.roomCode);
+  peer.on('open',()=>{enterGame();});
+  peer.on('error',err=>{document.getElementById('lobbyStatus').textContent='Peer error: '+err.type;});
+  peer.on('connection',c=>{
+    conns.push(c);
+    c.on('data',d=>handleHostMsg(c,d));
+    c.on('close',()=>{conns=conns.filter(x=>x!==c);});
+  });
+}
 
-      const getRow = (g, r) => g[r].filter((n) => n > 0), getAll = (g) => g.flat().filter((n) => n > 0);
-      const getCorners = (g) => { const t = getRow(g, 0), b = getRow(g, 2); return [t[0], t[t.length - 1], b[0], b[b.length - 1]]; };
-      const getBamboo = (g) => [getRow(g, 0)[Math.floor(getRow(g, 0).length / 2)], getRow(g, 1)[Math.floor(getRow(g, 1).length / 2)], getRow(g, 2)[Math.floor(getRow(g, 2).length / 2)]];
-      const getStar = (g) => [...getCorners(g), getRow(g, 1)[Math.floor(getRow(g, 1).length / 2)]];
-      const getPyramid = (g) => { const r0 = getRow(g, 0), r1 = getRow(g, 1), r2 = getRow(g, 2); return [r0[Math.floor(r0.length / 2)], r1[1], r1[r1.length - 2], r2[0], r2[Math.floor(r2.length / 2)], r2[r2.length - 1]]; };
-      const getTemp = (g) => { const a = getAll(g); return [Math.min(...a), Math.max(...a)]; };
-      const getKQ = (g) => { const t = getRow(g, 0), b = getRow(g, 2); return [t[0], b[b.length - 1]]; };
-      const getCustomNums = (g) => customPatternCells.map(([r, c]) => g[r] && g[r][c]).filter((n) => n > 0);
-      const getMirrorNums = (g) => { const s = new Set(getAll(g)); return [...s].filter((n) => { const rev = Number(String(n).padStart(2, "0").split("").reverse().join("")); return rev !== n && s.has(rev); }); };
+function joinRoom(){
+  const code=document.getElementById('joinCodeInput').value.trim().toUpperCase();
+  if(!code) return;
+  isHost=false; isOnline=true;
+  const name=(document.getElementById('nameInput').value||'Player').trim().slice(0,20);
+  const tCount=+document.getElementById('tktCountSel').value;
+  initMyTickets(tCount);
+  document.getElementById('lobbyStatus').textContent='Connecting to '+code+'...';
+  peer=new Peer();
+  peer.on('open',id=>{
+    myId=id;
+    hostConn=peer.connect(code);
+    hostConn.on('open',()=>{
+      send(hostConn,{type:'JOIN', pid:myId, name, tickets:myTickets});
+      enterGame();
+    });
+    hostConn.on('data',d=>{
+      if(d.type==='SYNC'){state=d.state; onStateSync();}
+      else if(d.type==='CHAT'){appendChat(d.pid,d.name,d.text);}
+      else if(d.type==='EMOJI'){showEmoji(d.pid,d.emoji);}
+      else if(d.type==='BOGEY'){triggerBogey(d.msg);}
+    });
+    hostConn.on('close',()=>{appendChat('sys','System','Disconnected from host.');});
+  });
+  peer.on('error',err=>{document.getElementById('lobbyStatus').textContent='Join failed: '+err.type;});
+}
 
-      function validateSingleGridClaim(g, key, set) {
-        const all = getAll(g), hit = (arr) => arr.filter((n) => set.has(n)).length;
-        switch (key) {
-          case "jaldi5": return hit(all) >= 5; case "early7": return hit(all) >= 7; case "lucky13": return hit(all) >= Math.min(13, all.length);
-          case "topLine": return getRow(g, 0).every((n) => set.has(n)); case "midLine": return getRow(g, 1).every((n) => set.has(n)); case "botLine": return getRow(g, 2).every((n) => set.has(n));
-          case "corners": return getCorners(g).every((n) => set.has(n)); case "star": return getStar(g).every((n) => set.has(n));
-          case "bamboo": return getBamboo(g).every((n) => set.has(n)); case "pyramid": return getPyramid(g).every((n) => set.has(n));
-          case "tripleThreat": { const l = [0,1,2].filter((r) => getRow(g, r).every((n) => set.has(n))).length; return l >= 2 && getCorners(g).every((n) => set.has(n)); }
-          case "temperature": return getTemp(g).every((n) => set.has(n)); case "kingQueen": return getKQ(g).every((n) => set.has(n));
-          case "mirror": { const m = getMirrorNums(g); return m.length >= 2 && m.some((n) => set.has(n) && set.has(Number(String(n).padStart(2, "0").split("").reverse().join("")))); }
-          case "zeroEnders": { const z = all.filter((n) => n % 10 === 0); return z.length > 0 && z.every((n) => set.has(n)); }
-          case "twins": { const tw = all.filter((n) => n >= 11 && n % 11 === 0); return tw.length > 0 && tw.every((n) => set.has(n)); }
-          case "breakfast": { const a = all.filter((n) => n <= 30); return a.length > 0 && a.every((n) => set.has(n)); }
-          case "lunch": { const a = all.filter((n) => n > 30 && n <= 60); return a.length > 0 && a.every((n) => set.has(n)); }
-          case "dinner": { const a = all.filter((n) => n > 60); return a.length > 0 && a.every((n) => set.has(n)); }
-          case "unluckyZero": return calledNumbers.length >= 20 && hit(all) === 0;
-          case "customPattern": { const a = getCustomNums(g); return a.length > 0 && a.every((n) => set.has(n)); }
-          case "fullHouse": return all.every((n) => set.has(n)); case "fullHouse2": return Boolean(claims.fullHouse) && all.every((n) => set.has(n));
-          default: return false;
-        }
-      }
-      function getMissingNumsForPrize(g, key, set) {
-        const all = getAll(g), miss = (arr) => arr.filter((n) => !set.has(n));
-        switch (key) {
-          case "topLine": return miss(getRow(g, 0)); case "midLine": return miss(getRow(g, 1)); case "botLine": return miss(getRow(g, 2));
-          case "corners": return miss(getCorners(g)); case "star": return miss(getStar(g));
-          case "bamboo": return miss(getBamboo(g)); case "pyramid": return miss(getPyramid(g));
-          case "temperature": return miss(getTemp(g)); case "kingQueen": return miss(getKQ(g));
-          case "fullHouse": case "fullHouse2": return miss(all); default: return [];
-        }
-      }
-      function getRemainingForPrize(g, key, set) {
-        const all = getAll(g), m = getMissingNumsForPrize(g, key, set);
-        if (m.length || ["topLine","midLine","botLine","corners","star","bamboo","pyramid","temperature","kingQueen","fullHouse","fullHouse2"].includes(key)) return m.length;
-        if (key === "jaldi5") return Math.max(0, 5 - all.filter((n) => set.has(n)).length);
-        if (key === "early7") return Math.max(0, 7 - all.filter((n) => set.has(n)).length);
-        if (key === "lucky13") return Math.max(0, 13 - all.filter((n) => set.has(n)).length);
-        return 99;
-      }
-      const isRoundComplete = () => (!enabledPrizes.includes("fullHouse") && !enabledPrizes.includes("fullHouse2")) ? enabledPrizes.every((k) => Boolean(claims[k])) : ((!enabledPrizes.includes("fullHouse") || Boolean(claims.fullHouse)) && (!enabledPrizes.includes("fullHouse2") || Boolean(claims.fullHouse2)));
-      const getTotalPot = () => { if (!ticketPrice) return 0; let t = 0; Object.values(players).forEach((p) => { if (!p.spectator) t += Number(p.ticketsCount) || 1; }); return t * ticketPrice; };
-      const getPrizePayoutMap = () => { const pot = getTotalPot(), map = {}; if (!pot) return map; let tw = 0; enabledPrizes.forEach((k) => tw += PRIZE_POINTS[k] || 15); enabledPrizes.forEach((k) => map[k] = Math.round((pot * (PRIZE_POINTS[k] || 15)) / (tw || 1))); return map; };
+function send(c,msg){if(c && c.open) c.send(msg);}
+function broadcast(msg){conns.forEach(c=>send(c,msg));}
+function broadcastSync(){
+  // Sync without heavy private fields if needed; here public state is compact
+  broadcast({type:'SYNC', state});
+  onStateSync();
+}
 
-      function renderHostPrizeConfig() {
-        const box = $("hostPrizeConfig"); box.innerHTML = "";
-        ALL_PRIZE_KEYS.forEach((key) => {
-          const active = enabledPrizes.includes(key), chip = document.createElement("button"); chip.type = "button"; chip.className = "prize-chip";
-          chip.style.background = active ? "var(--blue)" : "var(--paper-2)"; chip.style.color = active ? "#fff" : "var(--ink)";
-          chip.textContent = (active ? "✓ " : "+ ") + (customPrizeNames[key] || I18N[currentLang].prizes[key]);
-          chip.onclick = () => { if (active && enabledPrizes.length <= 1) return; enabledPrizes = active ? enabledPrizes.filter((k) => k !== key) : [...enabledPrizes, key]; renderHostPrizeConfig(); };
-          box.appendChild(chip);
-        });
-      }
-      document.querySelectorAll(".preset-btn").forEach((b) => b.onclick = () => { if (b.dataset.preset === "quick") enabledPrizes = ["jaldi5", "topLine", "midLine", "botLine", "fullHouse"]; else if (b.dataset.preset === "kitty") enabledPrizes = ["jaldi5", "early7", "topLine", "midLine", "botLine", "corners", "star", "bamboo", "temperature", "fullHouse"]; else enabledPrizes = [...ALL_PRIZE_KEYS]; renderHostPrizeConfig(); });
+function handleHostMsg(c,d){
+  if(d.type==='JOIN'){
+    state.players[d.pid]={name:String(d.name||'Player').slice(0,20), tickets:d.tickets||[], isBot:false};
+    if(state.scores[d.pid]==null) state.scores[d.pid]=0;
+    broadcastSync();
+    broadcastChat('sys','System',`${state.players[d.pid].name} joined!`);
+  } else if(d.type==='CLAIM'){
+    processClaim(d.pid, d.prizeId, d.ticketIdx, c);
+  } else if(d.type==='CHAT'){
+    broadcastChat(d.pid, d.name, d.text);
+  } else if(d.type==='EMOJI'){
+    broadcastEmoji(d.pid, d.emoji);
+  }
+}
 
-      function renderTicket() {
-        const container = $("ticketGrid"), tabsBar = $("ticketTabsBar"); container.innerHTML = ""; tabsBar.innerHTML = "";
-        if (!myTickets.length && !isSpectator) { $("ticketPanel").classList.add("hidden"); return; }
-        $("ticketPanel").classList.remove("hidden");
-        if (isSpectator) {
-          $("spectatorBanner").classList.remove("hidden"); $("ticketActionRow").classList.add("hidden"); tabsBar.classList.add("hidden");
-          const sel = $("spectatorPredictSelect"), cur = sel.value; sel.innerHTML = `<option value="">-- Pick Winner --</option>`;
-          Object.entries(players).forEach(([u, p]) => { if (!p.spectator) { const o = document.createElement("option"); o.value = u; o.textContent = p.name; sel.appendChild(o); } });
-          sel.value = cur; return;
-        }
-        $("spectatorBanner").classList.add("hidden"); $("ticketActionRow").classList.remove("hidden");
-        $("giftTicketBtn").classList.toggle("hidden", myTickets.length < 2 || calledNumbers.length > 0);
-        $("rerollTokenBtn").classList.toggle("hidden", rerollUsed || calledNumbers.length >= 10);
-        $("markLatestBtn").classList.toggle("hidden", (autoMark && !hardcoreManual) || !calledNumbers.length);
+function initMyTickets(n){
+  myTickets=[]; markedSet.clear();
+  for(let i=0;i<n;i++) myTickets.push(genTicket());
+  activeTab='all';
+}
 
-        if (myTickets.length > 1) {
-          tabsBar.classList.remove("hidden");
-          const allBtn = document.createElement("button"); allBtn.type = "button"; allBtn.className = "t-tab-btn" + (activeTabIdx === -1 ? " active" : ""); allBtn.textContent = "All";
-          allBtn.onclick = () => { activeTabIdx = -1; renderTicket(); }; tabsBar.appendChild(allBtn);
-          myTickets.forEach((_, idx) => { const tb = document.createElement("button"); tb.type = "button"; tb.className = "t-tab-btn" + (activeTabIdx === idx ? " active" : ""); tb.textContent = `T${idx + 1}${idx === vipTicketIdx ? "🌟" : ""}`; tb.onclick = () => { activeTabIdx = idx; renderTicket(); }; tabsBar.appendChild(tb); });
-        } else tabsBar.classList.add("hidden");
+function enterGame(){
+  document.getElementById('lobbyView').style.display='none';
+  document.getElementById('gameView').style.display='block';
+  document.getElementById('hostPanel').style.display=isHost?'block':'none';
+  const rb=document.getElementById('roomBadge');
+  rb.style.display='inline-flex';
+  rb.textContent=isOnline?`Room: ${state.roomCode}`:'🤖 Solo / Offline';
+  renderAll();
+}
 
-        let totalNums = 0, totalMarked = 0;
-        myTickets.forEach((grid, tIdx) => {
-          const isOneAway = enabledPrizes.some((k) => !claims[k] && getRemainingForPrize(grid, k, myMarked[tIdx]) === 1);
-          const isFH = validateSingleGridClaim(grid, "fullHouse", myMarked[tIdx]);
-          const card = document.createElement("div");
-          card.className = "tambola-ticket" + (tIdx === vipTicketIdx ? " vip-ticket" : "") + (isOneAway ? " one-away-glow" : "") + (isFH ? " victory-shimmer" : "");
-          if (activeTabIdx !== -1 && activeTabIdx !== tIdx) card.classList.add("hidden");
-          const avHtml = myPhotoAvatar ? `<img src="${myPhotoAvatar}" class="avatar-pic" />` : myAvatar;
-          card.innerHTML = `<div class="ticket-header-row"><span>Ticket #${tIdx + 1}${tIdx === vipTicketIdx ? " 🌟 VIP 2x" : ""}${goldenLineIdx !== -1 ? ` • 🌟Row${goldenLineIdx + 1}` : ""}</span><span>${avHtml} ${myName}</span></div>`;
-          const gridEl = document.createElement("div"); gridEl.className = "t-grid"; gridEl.style.gridTemplateColumns = `repeat(${grid[0].length}, 1fr)`;
-          for (let r = 0; r < 3; r++) for (let c = 0; c < grid[0].length; c++) {
-            const num = grid[r][c], cell = document.createElement("div"); cell.className = "t-cell";
-            if (r === goldenLineIdx) cell.classList.add("golden-row-cell");
-            if (num === 0) cell.classList.add("empty");
-            else {
-              totalNums++; cell.textContent = num; cell.dataset.num = String(num);
-              if (myLuckyNum && num === myLuckyNum) cell.classList.add("lucky-cell");
-              if (myMarked[tIdx].has(num)) { cell.classList.add("marked"); if (dabberStamp) cell.dataset.dabber = dabberStamp; totalMarked++; }
-              cell.onclick = () => { if (!calledSet.has(num)) return showToast(`${num} not called yet!`); if (coinSfxEnabled) playChime("coin"); if (myMarked[tIdx].has(num)) myMarked[tIdx].delete(num); else myMarked[tIdx].add(num); savePlayerBackup(); renderTicket(); renderClaimButtonsGrid(); };
-            }
-            gridEl.appendChild(cell);
-          }
-          card.appendChild(gridEl); container.appendChild(card);
-        });
-        const pct = totalNums ? Math.round((totalMarked / totalNums) * 100) : 0;
-        $("markedProgressBadge").textContent = `🎯 ${totalMarked}/${totalNums}`; $("markedProgressFill").style.width = `${pct}%`;
-        $("winOddsBadge").textContent = `📊 ${pct}% vs ${calledNumbers.length ? Math.round((calledNumbers.length / maxBalls) * 100) : 0}%`;
-        const hints = []; enabledPrizes.forEach((k) => { if (!claims[k]) myTickets.forEach((g, i) => { const miss = getMissingNumsForPrize(g, k, myMarked[i]); if (miss.length === 1) hints.push(`Need ${miss[0]} for ${prizeLabel(k)}`); }); });
-        const hb = $("missingHelperBadge"); if (hints.length) { hb.textContent = "🔥 " + hints[0]; hb.classList.remove("hidden"); } else hb.classList.add("hidden");
-      }
+// === BALL DRAWING & MYSTERY REVEAL ===
+function hostDrawBall(){
+  if(!isHost || isRevealing || state.drawn.length>=90) return;
+  const drawnSet=new Set(state.drawn), pool=[];
+  for(let n=1;n<=90;n++) if(!drawnSet.has(n)) pool.push(n);
+  if(!pool.length) return;
+  const num=pool[Math.floor(Math.random()*pool.length)];
 
-      function renderClaimButtonsGrid() {
-        const gridEl = $("claimButtonsGrid"); gridEl.innerHTML = "";
-        const locked = Date.now() < bogeyLockedUntil || Date.now() < claimGraceUntil, payouts = getPrizePayoutMap();
-        enabledPrizes.forEach((key) => {
-          const btn = document.createElement("button"); btn.type = "button"; btn.className = "claim-btn";
-          const winner = claims[key], payTag = payouts[key] ? ` • ₹${payouts[key]}` : "", lbl = prizeLabel(key);
-          if (winner) { btn.classList.add("claimed"); btn.disabled = true; btn.innerHTML = `✅ ${lbl}${payTag}<br><small>${winner}</small>`; }
-          else if (isSpectator) { btn.disabled = true; btn.textContent = lbl + payTag; }
-          else if (locked) { btn.classList.add("locked-out"); btn.disabled = true; btn.textContent = `⏳ ${lbl}`; }
-          else {
-            const isReady = key === "doubleTop"
-              ? myTickets.filter((t, i) => validateSingleGridClaim(t, "topLine", myMarked[i])).length >= 2
-              : myTickets.some((t, i) => validateSingleGridClaim(t, key, myMarked[i]));
-            let minLeft = 99; myTickets.forEach((t, i) => minLeft = Math.min(minLeft, getRemainingForPrize(t, key, myMarked[i])));
-            if (isReady && !(key === "fullHouse2" && !claims.fullHouse)) { if (!readySince[key]) readySince[key] = Date.now(); btn.classList.add("claim-ready"); btn.innerHTML = `⚡ CLAIM ${lbl}!${payTag}`; if (autoClaimEnabled && !isHost) setTimeout(() => requestClaim(key), 250); }
-            else if (minLeft === 1 && !(key === "fullHouse2" && !claims.fullHouse)) { if (!oneLeftNotified.has(key)) { oneLeftNotified.add(key); playChime("oneleft"); } btn.innerHTML = `${lbl}${payTag}<br><small style="color:#fde047;">🔥 1 left!</small>`; }
-            else btn.textContent = lbl + payTag;
-            btn.onclick = () => requestClaim(key);
-          }
-          gridEl.appendChild(btn);
-        });
-      }
+  if(state.settings.mysteryReveal){
+    isRevealing=true;
+    document.getElementById('drawBtn').disabled=true;
+    const orb=document.getElementById('ballOrb');
+    orb.textContent='?'; orb.classList.add('suspense');
+    document.getElementById('ballText').textContent='🥁 Drumroll... Mystery Ball!';
+    playDrumroll(1450);
+    setTimeout(()=>{
+      orb.classList.remove('suspense');
+      isRevealing=false;
+      document.getElementById('drawBtn').disabled=false;
+      commitBall(num);
+    },1500);
+  } else {
+    commitBall(num);
+  }
+}
 
-      const highlightNumAcrossTickets = (n) => { if (myTickets.length > 1) { const fi = myTickets.findIndex((g) => g.some((r) => r.includes(n))); if (fi !== -1 && activeTabIdx !== -1 && activeTabIdx !== fi) { activeTabIdx = fi; renderTicket(); } } document.querySelectorAll(`.t-cell[data-num="${n}"]`).forEach((el) => { el.classList.remove("highlight-num"); void el.offsetWidth; el.classList.add("highlight-num"); }); };
-      $("boardFilterBtn").onclick = () => { remainingOnlyFilter = !remainingOnlyFilter; $("boardFilterBtn").textContent = remainingOnlyFilter ? "🔍 All #s" : "🔍 Remaining"; renderMasterBoardAndHeatMap(); };
+function commitBall(num){
+  state.drawn.push(num);
+  if(autoMark) markNumberLocally(num);
+  checkHalftimeJackpot();
+  broadcastSync();
+  speakNumber(num);
+  playTone(740,0.1,'sine',0.13);
+  runBotChecks();
+}
 
-      function renderMasterBoardAndHeatMap() {
-        const board = $("masterBoard"); board.innerHTML = "";
-        const latest = calledNumbers[calledNumbers.length - 1], decCounts = Array(maxBalls / 10).fill(0);
-        for (let n = 1; n <= maxBalls; n++) {
-          const cell = document.createElement("div"); cell.className = "mb-cell"; cell.textContent = n;
-          if (calledSet.has(n)) { cell.classList.add("called"); if (remainingOnlyFilter) cell.classList.add("hide-called"); decCounts[Math.min(decCounts.length - 1, Math.floor(n / 10))]++; if (n === latest) cell.classList.add("latest"); cell.onclick = () => { $("boardOrderToast").textContent = `🎱 ${n} → #${calledNumbers.indexOf(n) + 1}`; highlightNumAcrossTickets(n); }; }
-          board.appendChild(cell);
-        }
-        const hm = $("heatMapBar"); hm.innerHTML = ""; const maxDec = Math.max(1, ...decCounts);
-        decCounts.forEach((cnt, i) => hm.innerHTML += `<div class="hm-bar-wrap"><div class="hm-bar" style="height:${Math.max(8, Math.round((cnt / maxDec) * 100))}%"></div><div class="hm-lbl">${i === 0 ? "1-9" : i * 10 + "s"}</div></div>`);
-        $("drawLogStrip").innerHTML = calledNumbers.length ? calledNumbers.map((n, i) => `<span class="log-chip">#${i + 1}→<strong>${n}</strong></span>`).reverse().join("") : "No calls yet.";
-        $("auditLogBox").innerHTML = auditLog.length ? auditLog.slice(-12).reverse().map((e) => `<span class="log-chip">${e}</span>`).join("") : "No claims yet.";
-      }
+function toggleAutoDraw(){
+  if(!isHost) return;
+  const btn=document.getElementById('autoBtn');
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;btn.textContent='▶️ Auto (4s)';return;}
+  btn.textContent='⏸️ Pause Auto';
+  hostDrawBall();
+  autoTimer=setInterval(()=>{
+    if(state.drawn.length>=90){clearInterval(autoTimer);autoTimer=null;btn.textContent='▶️ Auto (4s)';return;}
+    if(!isRevealing) hostDrawBall();
+  },4200);
+}
 
-      function renderCalledHeader() {
-        const latest = calledNumbers[calledNumbers.length - 1], ball = $("currentBall");
-        ball.textContent = latest || "--"; $("floatingBallNum").textContent = latest || "--";
-        ball.classList.remove("ball-red", "ball-blue", "ball-green");
-        if (colorBallsEnabled && latest) ball.classList.add(latest <= 30 ? "ball-red" : latest <= 60 ? "ball-blue" : "ball-green");
-        const isGold = goldenBallEnabled && calledNumbers.length > 0 && calledNumbers.length % 10 === 0;
-        ball.classList.toggle("golden-ball", isGold); $("goldenBadge").classList.toggle("hidden", !isGold);
-        if (latest) { ball.classList.remove("ball-pop"); void ball.offsetWidth; ball.classList.add("ball-pop"); $("callPhrase").textContent = getPhrase(latest); if (memoryFlashEnabled) setTimeout(() => { if (calledNumbers[calledNumbers.length - 1] === latest) ball.textContent = "?"; }, 3000); }
-        else $("callPhrase").textContent = "Waiting for host...";
-        $("calledCountText").textContent = calledNumbers.length; $("maxBallsText").textContent = maxBalls;
-        const last5 = calledNumbers.slice(-5).reverse(), box = $("lastFiveBox"); box.innerHTML = `<span style="font-size:0.72rem; color:var(--muted);">Last 5:</span>`;
-        if (!last5.length) box.innerHTML += `<span class="mini-ball">-</span>`; else last5.forEach((n) => { const s = document.createElement("span"); s.className = "mini-ball"; s.textContent = n; s.onclick = () => highlightNumAcrossTickets(n); box.appendChild(s); });
-        $("liveTickerInner").textContent = `🎱 Room ${roomCode} • Called: ${calledNumbers.length}/${maxBalls}${getTotalPot() ? ` • 💰 Pot: ₹${getTotalPot()}` : ""} • ${pinnedNotice || eventName}`;
-      }
+// === FEATURE 4: HALF-TIME BALL #45 JACKPOT ===
+function checkHalftimeJackpot(){
+  if(!state.settings.halftimeBonus || state.halftimeAwarded || state.drawn.length!==45) return;
+  state.halftimeAwarded=true;
+  const dSet=new Set(state.drawn);
+  let best=0, winners=[];
+  Object.entries(state.players).forEach(([pid,p])=>{
+    (p.tickets||[]).forEach(t=>{
+      const cnt=t.flat().filter(n=>n>0 && dSet.has(n)).length;
+      if(cnt>best){best=cnt;winners=[pid];}
+      else if(cnt===best && cnt>0 && !winners.includes(pid)) winners.push(pid);
+    });
+  });
+  if(winners.length){
+    const pts=Math.max(10,Math.round(30/winners.length));
+    winners.forEach(pid=>state.scores[pid]=(state.scores[pid]||0)+pts);
+    const names=winners.map(pid=>state.players[pid]?.name||'Player').join(', ');
+    state.timeline.push({ballNo:45, prizeId:'halftime45', prizeName:'⚡ Half-Time #45 Jackpot', winner:names, pts, revocable:false});
+    broadcastChat('sys','⚡ Half-Time #45',`${names} won with ${best} numbers (+${pts} pts)!`);
+    try{confetti({particleCount:70,spread:65});}catch{}
+  }
+}
 
-      function renderRaceBars() {
-        const box = $("raceBarsPanel");
-        const total = maxBalls === 60 ? 12 : 15;
-        const racers = Object.entries(players).filter(([, p]) => !p.spectator).map(([u, p]) => {
-          const left = playerFullHouseLeft[u] ?? total;
-          const done = Math.max(0, total - left);
-          return { name: p.name, done, pct: Math.round((done / total) * 100) };
-        }).sort((a, b) => b.done - a.done).slice(0, 4);
-        box.innerHTML = racers.map((r) => `<div class="race-row"><div style="display:flex; justify-content:space-between;"><span>${r.name}</span><span>${r.done}/${total}</span></div><div class="race-bar-bg"><div class="race-bar-fill" style="width:${r.pct}%"></div></div></div>`).join("") || `<div style="font-size:0.75rem; color:var(--muted);">Waiting for draw...</div>`;
-      }
+// === PRIZE VERIFICATION & HOST UNDO CLAIM ===
+function verifyTicketPrize(ticket, prizeId, dSet){
+  const nums=ticket.flat().filter(n=>n>0);
+  const hit=n=>dSet.has(n);
+  if(prizeId==='jaldi5') return nums.filter(hit).length>=5;
+  if(prizeId==='top') return ticket[0].filter(n=>n>0).every(hit);
+  if(prizeId==='mid') return ticket[1].filter(n=>n>0).every(hit);
+  if(prizeId==='bot') return ticket[2].filter(n=>n>0).every(hit);
+  if(prizeId==='corners'){
+    const r0=ticket[0].filter(n=>n>0), r2=ticket[2].filter(n=>n>0);
+    return hit(r0[0])&&hit(r0[r0.length-1])&&hit(r2[0])&&hit(r2[r2.length-1]);
+  }
+  if(prizeId==='bookends'){ // Feature 5: First & Last
+    const lo=Math.min(...nums), hi=Math.max(...nums);
+    return hit(lo)&&hit(hi);
+  }
+  if(prizeId==='full') return nums.every(hit);
+  return false;
+}
 
-      function renderTensionTicker() {
-        let best = null; Object.entries(playerFullHouseLeft).forEach(([u, l]) => { const p = players[u]; if (p && !p.spectator && l > 0 && l <= 3 && (!best || l < best.left)) best = { name: p.name, left: l }; });
-        const el = $("tensionTicker");
-        if (best && !claims.fullHouse) { el.textContent = `🔥 ${best.name}: ${best.left} left!`; el.classList.remove("hidden"); if (best.left === 1) playChime("heartbeat"); }
-        else el.classList.add("hidden");
-        renderRaceBars();
-      }
-      function renderLeaderboardsAndPlayers() {
-        const pot = getTotalPot(), payouts = getPrizePayoutMap();
-        $("potBadge").classList.toggle("hidden", pot <= 0); $("potBadge").textContent = `💰 ₹${pot}`;
-        $("potatoBadge").classList.toggle("hidden", !hotPotatoEnabled || !hotPotatoHolder); if (hotPotatoHolder && players[hotPotatoHolder]) $("potatoBadge").textContent = `🥔 ${players[hotPotatoHolder].name}`;
-        $("teamScorePanel").classList.toggle("hidden", !teamModeEnabled); $("teamAlphaPts").textContent = `${teamScores.alpha || 0}`; $("teamBetaPts").textContent = `${teamScores.beta || 0}`;
-        const sArr = Object.values(seriesScores).sort((a, b) => b.pts - a.pts || b.wins - a.wins);
-        $("seriesLeaderboardPanel").innerHTML = sArr.length ? sArr.slice(0, 6).map((p, i) => `<div class="lb-row"><span>${i === 0 ? "👑" : `#${i + 1}`} ${p.avatar || ""} ${p.name}</span><span>${p.pts} pts${p.cash ? ` • ₹${p.cash}` : ""}</span></div>`).join("") : `<div style="font-size:0.76rem; color:var(--muted);">No points yet.</div>`;
-        const rEntries = Object.entries(claims);
-        $("roundLeaderboardPanel").innerHTML = rEntries.length ? rEntries.map(([k, name]) => `<div class="lb-row"><span>🏆 ${prizeLabel(k)}</span><span>${name}${payouts[k] ? ` (₹${payouts[k]})` : ""}</span></div>`).join("") : `<div style="font-size:0.76rem; color:var(--muted);">No winners yet.</div>`;
-        const pPanel = $("playersListPanel"), pEntries = Object.entries(players); $("playersBadge").textContent = `👥 ${pEntries.length}`; pPanel.innerHTML = "";
-        pEntries.forEach(([uid, p]) => { const sp = document.createElement("span"); sp.className = "badge"; sp.textContent = `${teamModeEnabled && p.team ? (p.team === "alpha" ? "🔴" : "🔵") : ""}${p.avatar || "🎟️"} ${p.name}`; if (isHost && uid !== myUid && !uid.startsWith("bot_")) { const k = document.createElement("button"); k.type = "button"; k.className = "kick-x"; k.textContent = "✖"; k.onclick = () => kickPlayer(uid); sp.appendChild(k); } pPanel.appendChild(sp); });
-        renderTensionTicker();
-      }
-      function updateHostButtonsUI() {
-        $("roomBadge").textContent = `Room: ${roomCode}`; $("roundBadge").textContent = maxRounds ? `R${roundNumber}/${maxRounds}` : `Round ${roundNumber}`;
-        $("pinnedNoticeBanner").classList.toggle("hidden", !pinnedNotice); $("pinnedNoticeBanner").textContent = `📌 ${pinnedNotice}`;
-        $("livesBadge").classList.toggle("hidden", !suddenDeathEnabled); if (suddenDeathEnabled) $("livesBadge").textContent = "❤️".repeat(Math.max(0, myLives));
-        $("streakBadge").classList.toggle("hidden", winStreak < 2); if (winStreak >= 2) $("streakBadge").textContent = `🔥 ${winStreak}`;
-        $("shieldBadge").classList.toggle("hidden", !powerUpsEnabled || !hasBogeyShield);
-        $("ticketWatermark").textContent = eventName || "Digital Swami";
-        if (!isHost) return;
-        $("hostControls").classList.remove("hidden");
-        const complete = isRoundComplete() || calledNumbers.length >= maxBalls;
-        $("newRoundBtn").disabled = !complete; $("undoDrawBtn").disabled = calledNumbers.length === 0 || complete;
-        $("consolationBtn").classList.toggle("hidden", !complete);
-        $("lockRoomBtn").textContent = roomLocked ? "🔒" : "🔓"; $("drawBtn").disabled = calledNumbers.length >= maxBalls || complete;
-        $("newRoundHint").textContent = complete ? "✅ Round done!" : "⏳ Finish Full House";
-      }
-      function renderAllGameUI() { renderCalledHeader(); renderTicket(); renderClaimButtonsGrid(); renderMasterBoardAndHeatMap(); renderLeaderboardsAndPlayers(); updateHostButtonsUI(); }
+function claimPrize(prizeId){
+  if(Date.now()<bogeyUntil){alert('Bogey cooldown active! Wait a few seconds.');return;}
+  if(!myTickets.length){alert('Caller-only mode has no tickets.');return;}
+  const dSet=new Set(state.drawn);
+  const idx=myTickets.findIndex(t=>verifyTicketPrize(t,prizeId,dSet));
+  if(idx<0){
+    triggerBogey('❌ Bogey! Ticket does not qualify yet (10s cooldown).');
+    return;
+  }
+  if(isHost) processClaim(myId,prizeId,idx,null);
+  else send(hostConn,{type:'CLAIM', pid:myId, prizeId, ticketIdx:idx});
+}
 
-      function showDrawPopup(num) { if (!popupsOn) return; $("drawPopupNum").textContent = num; $("drawPopupPhrase").textContent = getPhrase(num); const p = $("drawPopup"); p.classList.add("show"); clearTimeout(popupTimer); popupTimer = setTimeout(() => p.classList.remove("show"), 1700); }
-      function spawnReaction(name, emoji) { playChime("react"); const d = document.createElement("div"); d.className = "reaction-toast"; d.textContent = `${emoji} ${name}`; $("floatingReactions").appendChild(d); setTimeout(() => d.remove(), 2500); }
-      function appendChatMessage(name, text) { const b = $("chatBox"); if (b.children.length === 1 && b.textContent.includes("Say hi")) b.innerHTML = ""; const l = document.createElement("div"); l.className = "chat-line"; const s = document.createElement("strong"); s.textContent = name + ": "; l.appendChild(s); l.appendChild(document.createTextNode(text)); b.appendChild(l); b.scrollTop = b.scrollHeight; }
+function triggerBogey(msg){
+  bogeyUntil=Date.now()+10000;
+  playBogey();
+  appendChat('sys','⚠️ Bogey',msg);
+}
 
-      const wheelSlices = ["+20 Bonus", "2x Win", "+10 Luck", "+30 Jackpot", "Smile!", "+15 Gift"];
-      let wheelAngle = 0;
-      function drawWheel(angle) { const c = $("wheelCanvas"), ctx = c.getContext("2d"), cx = 130, cy = 130, r = 120, arc = (Math.PI * 2) / wheelSlices.length; ctx.clearRect(0, 0, 260, 260); ["#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#8b5cf6", "#ec4899"].forEach((col, i) => { const st = angle + i * arc; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, st, st + arc); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.save(); ctx.translate(cx, cy); ctx.rotate(st + arc / 2); ctx.fillStyle = "#fff"; ctx.font = "bold 12px sans-serif"; ctx.fillText(wheelSlices[i], 40, 4); ctx.restore(); }); }
-      function spinWheelAnimated(idx) { $("wheelModal").classList.add("open"); const arc = (Math.PI * 2) / wheelSlices.length, target = Math.PI * 1.5 - (idx * arc + arc / 2) + Math.PI * 8, start = wheelAngle, sT = performance.now(); const step = (now) => { const t = Math.min(1, (now - sT) / 2100), ease = 1 - Math.pow(1 - t, 3); wheelAngle = start + (target - start) * ease; drawWheel(wheelAngle); if (t < 1) requestAnimationFrame(step); else { $("wheelResult").textContent = `🎉 ${wheelSlices[idx]}!`; playChime("fanfare"); } }; requestAnimationFrame(step); }
-      $("spinWheelBtn").onclick = () => { drawWheel(wheelAngle); $("wheelResult").textContent = ""; $("wheelModal").classList.add("open"); };
-      $("spinNowBtn").onclick = () => { const i = Math.floor(Math.random() * wheelSlices.length); spinWheelAnimated(i); if (isHost) broadcast({ type: "SPIN_WHEEL", idx: i }); };
-      $("closeWheelBtn").onclick = () => $("wheelModal").classList.remove("open");
+function processClaim(pid, prizeId, tIdx, conn){
+  const pObj=state.prizes.find(p=>p.id===prizeId);
+  const pData=state.players[pid];
+  if(!pObj || !pData) return;
+  const tkt=(pData.tickets||[])[tIdx];
+  const dSet=new Set(state.drawn);
+  if(!tkt || !verifyTicketPrize(tkt,prizeId,dSet)){
+    if(conn) send(conn,{type:'BOGEY',msg:'Invalid claim (Bogey!)'});
+    else triggerBogey('Invalid claim!');
+    return;
+  }
+  const existing=state.claims[prizeId]||[];
+  if(existing.some(c=>c.pid===pid)) return;
+  if(existing.length && existing[0].ballNo!==state.drawn.length) return; // Already won on earlier ball
 
-      function showTournamentChampion() {
-        const sArr = Object.values(seriesScores).sort((a, b) => b.pts - a.pts); if (!sArr.length) return;
-        const p1 = sArr[0], p2 = sArr[1], p3 = sArr[2];
-        $("champStage").innerHTML = `${p2 ? `<div class="podium-col pod-2"><div style="font-size:1.5rem;">${p2.avatar || "🥈"}</div>2nd<br>${p2.name}<br>${p2.pts}</div>` : ""}<div class="podium-col pod-1"><div style="font-size:1.8rem;">${p1.avatar || "👑"}</div>1st<br>${p1.name}<br>${p1.pts}</div>${p3 ? `<div class="podium-col pod-3"><div style="font-size:1.4rem;">${p3.avatar || "🥉"}</div>3rd<br>${p3.name}<br>${p3.pts}</div>` : ""}`;
-        $("champPodiumList").innerHTML = sArr.slice(0, 5).map((p, i) => `<div class="lb-row"><span>#${i + 1} ${p.name}</span><span>${p.pts} pts</span></div>`).join("");
-        $("champModal").classList.add("open"); fireConfetti();
-      }
-      $("closeChampBtn").onclick = () => $("champModal").classList.remove("open");
+  const pts=pObj.pts;
+  state.claims[prizeId]=[...existing,{pid, name:pData.name, ballNo:state.drawn.length, pts}];
+  state.scores[pid]=(state.scores[pid]||0)+pts;
+  state.timeline.push({ballNo:state.drawn.length, prizeId, prizeName:pObj.name, winner:pData.name, pts, pid, revocable:true});
+  broadcastSync();
+  broadcastChat('sys','🏆 Winner!',`${pData.name} won ${pObj.name} on Ball #${state.drawn.length} (+${pts} pts)!`);
+  playFanfare();
+  try{confetti({particleCount:90,spread:70});}catch{}
+}
 
-      $("settlementBtn").onclick = () => { if (!ticketPrice) return showToast("Set Ticket Price > ₹0!"); const rows = Object.entries(players).filter(([, p]) => !p.spectator).map(([u, p]) => { const paid = (Number(p.ticketsCount) || 1) * ticketPrice, won = (seriesScores[u]?.cash || 0), net = won - paid; return `<div class="lb-row"><span>${p.name} (Paid ₹${paid}, Won ₹${won})</span><span style="color:${net >= 0 ? "var(--green)" : "#e11d48"}">${net >= 0 ? `+₹${net}` : `-₹${Math.abs(net)}`}</span></div>`; }).join(""); $("settlementBody").innerHTML = rows || "No players."; $("settlementModal").classList.add("open"); };
-      $("closeSettlementBtn").onclick = () => $("settlementModal").classList.remove("open");
-      $("exportCsvBtn").onclick = () => {
-        const rows = [["Player", "Tickets", "Points", "Wins", "Paid(INR)", "Won(INR)", "Net(INR)"]];
-        Object.entries(players).forEach(([u, p]) => { const t = p.spectator ? 0 : (Number(p.ticketsCount) || 1), paid = t * ticketPrice, sc = seriesScores[u] || { pts: 0, wins: 0, cash: 0 }; rows.push([`"${p.name}"`, t, sc.pts, sc.wins, paid, sc.cash || 0, (sc.cash || 0) - paid]); });
-        const a = document.createElement("a"); a.download = `tambola-${roomCode}.csv`; a.href = URL.createObjectURL(new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" })); a.click(); showToast("📊 Excel CSV downloaded!");
-      };
-      $("receiptBtn").onclick = () => { const txt = `=== ${eventName} ===\nRoom: ${roomCode} | Round: ${roundNumber}\nPlayer: ${myName}\nTickets: ${myTickets.length} | Paid: ₹${myTickets.length * ticketPrice}`; const a = document.createElement("a"); a.download = `receipt-${roomCode}.txt`; a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" })); a.click(); };
-      $("storyPngBtn").onclick = () => { const sArr = Object.values(seriesScores).sort((a, b) => b.pts - a.pts); if (!sArr.length) return showToast("No winners!"); const c = document.createElement("canvas"); c.width = 540; c.height = 960; const ctx = c.getContext("2d"); ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 540, 960); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 8; ctx.strokeRect(20, 20, 500, 920); ctx.fillStyle = "#fde047"; ctx.font = "bold 36px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🏆 TAMBOLA CHAMPIONS", 270, 120); ctx.fillStyle = "#94a3b8"; ctx.font = "22px sans-serif"; ctx.fillText(`${eventName} • Room ${roomCode}`, 270, 170); sArr.slice(0, 5).forEach((p, i) => { ctx.fillStyle = i === 0 ? "#fde047" : "#f8fafc"; ctx.font = "bold 28px sans-serif"; ctx.fillText(`${i + 1}. ${p.avatar || ""} ${p.name} — ${p.pts} pts`, 270, 300 + i * 80); }); ctx.fillStyle = "#64748b"; ctx.font = "20px sans-serif"; ctx.fillText("Digital Swami V24", 270, 880); const a = document.createElement("a"); a.download = `tambola-story-${roomCode}.png`; a.href = c.toDataURL("image/png"); a.click(); };
-      function downloadTicketCardPNG() { if (isSpectator || !myTickets.length) return; const c = document.createElement("canvas"), w = 720, tH = 220, h = 90 + myTickets.length * (tH + 20); c.width = w; c.height = h; const ctx = c.getContext("2d"); ctx.fillStyle = "#fdf8eb"; ctx.fillRect(0, 0, w, h); ctx.fillStyle = "#1e293b"; ctx.font = "bold 24px sans-serif"; ctx.fillText(`${eventName} — Room ${roomCode}`, 24, 42); myTickets.forEach((grid, idx) => { const y0 = 90 + idx * (tH + 20); ctx.fillStyle = "#fff"; ctx.strokeStyle = "#d97706"; ctx.lineWidth = 3; ctx.fillRect(24, y0, w - 48, tH); ctx.strokeRect(24, y0, w - 48, tH); const cols = grid[0].length, cW = (w - 64) / cols, cH = (tH - 36) / 3; for (let r = 0; r < 3; r++) for (let col = 0; col < cols; col++) { const x = 32 + col * cW, y = y0 + 28 + r * cH, v = grid[r][col], mk = v > 0 && myMarked[idx].has(v); ctx.fillStyle = mk ? "#16a34a" : (v === 0 ? "#f1f5f9" : "#fffbeb"); ctx.fillRect(x + 2, y + 2, cW - 4, cH - 4); if (v > 0) { ctx.fillStyle = mk ? "#fff" : "#0f172a"; ctx.font = "bold 20px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(v), x + cW / 2, y + cH / 2); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; } } }); const a = document.createElement("a"); a.download = `tambola-${roomCode}.png`; a.href = c.toDataURL("image/png"); a.click(); }
-      function downloadWinnersPodiumPNG() { const sArr = Object.values(seriesScores).sort((a, b) => b.pts - a.pts); if (!sArr.length) return showToast("No winners!"); const c = document.createElement("canvas"); c.width = 640; c.height = 360; const ctx = c.getContext("2d"); ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 640, 360); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 4; ctx.strokeRect(12, 12, 616, 336); ctx.fillStyle = "#fde047"; ctx.font = "bold 24px sans-serif"; ctx.fillText(`🏆 ${eventName} Winners (${roomCode})`, 30, 54); ctx.font = "18px sans-serif"; sArr.slice(0, 7).forEach((p, i) => { ctx.fillStyle = i === 0 ? "#fde047" : "#f8fafc"; ctx.fillText(`${i + 1}. ${p.avatar || ""} ${p.name} — ${p.pts} pts`, 32, 104 + i * 32); }); const a = document.createElement("a"); a.download = `winners-${roomCode}.png`; a.href = c.toDataURL("image/png"); a.click(); }
-      $("certPngBtn").onclick = () => {
-        const sArr = Object.values(seriesScores).sort((a, b) => b.pts - a.pts); if (!sArr.length) return showToast("No champion!");
-        const c = document.createElement("canvas"); c.width = 720; c.height = 420; const ctx = c.getContext("2d"); ctx.fillStyle = "#fffbeb"; ctx.fillRect(0, 0, 720, 420); ctx.strokeStyle = "#d97706"; ctx.lineWidth = 10; ctx.strokeRect(16, 16, 688, 388);
-        ctx.fillStyle = "#b45309"; ctx.font = "bold 32px serif"; ctx.textAlign = "center"; ctx.fillText("CERTIFICATE OF VICTORY", 360, 80);
-        const finish = () => { ctx.fillStyle = "#e11d48"; ctx.font = "bold 38px sans-serif"; ctx.fillText(`${sArr[0].avatar || "👑"} ${sArr[0].name}`, 360, 230); ctx.fillStyle = "#334155"; ctx.font = "20px sans-serif"; ctx.fillText(`${eventName} Champion • ${sArr[0].pts} Pts`, 360, 290); const a = document.createElement("a"); a.download = `certificate-${roomCode}.png`; a.href = c.toDataURL("image/png"); a.click(); };
-        if (victorySelfieData) { const img = new Image(); img.onload = () => { ctx.drawImage(img, 310, 100, 100, 100); finish(); }; img.src = victorySelfieData; } else finish();
-      };
-      $("copyWaSummaryBtn").onclick = () => { const sArr = Object.values(seriesScores).sort((a, b) => b.pts - a.pts).slice(0, 3); const lines = [`*🏆 ${eventName} — Tambola (Room ${roomCode})*`, `*Round ${roundNumber}:*`, ...Object.entries(claims).map(([k, n]) => `• ${prizeLabel(k)}: *${n}*`), "", "*🏅 Top 3:*", ...sArr.map((p, i) => `${i + 1}. ${p.name} (${p.pts} pts)`)]; navigator.clipboard.writeText(lines.join("\n")); showToast("💬 Copied!"); };
-      $("saveSeriesUrlBtn").onclick = () => { location.hash = "series=" + btoa(unescape(encodeURIComponent(JSON.stringify(seriesScores)))); navigator.clipboard.writeText(location.href); showToast("🔗 URL copied!"); };
-      $("exportLedgerBtn").onclick = () => { const a = document.createElement("a"); a.download = `ledger-${roomCode}.txt`; a.href = URL.createObjectURL(new Blob([`Room ${roomCode}\n`, ...roundLedger], { type: "text/plain" })); a.click(); };
-      $("exportSeriesJsonBtn").onclick = () => { const a = document.createElement("a"); a.download = `series-${roomCode}.json`; a.href = URL.createObjectURL(new Blob([JSON.stringify({ seriesScores, teamScores, roundNumber }, null, 2)], { type: "application/json" })); a.click(); };
+// Feature 2: Host Undo Claim
+function revokeClaim(prizeId, claimIdx){
+  if(!isHost) return;
+  const list=state.claims[prizeId];
+  if(!list || !list[claimIdx]) return;
+  const removed=list.splice(claimIdx,1)[0];
+  if(!list.length) delete state.claims[prizeId];
+  state.scores[removed.pid]=Math.max(0,(state.scores[removed.pid]||0)-removed.pts);
+  const tlIdx=state.timeline.findIndex(t=>t.prizeId===prizeId && t.pid===removed.pid && t.ballNo===removed.ballNo);
+  if(tlIdx>=0) state.timeline.splice(tlIdx,1);
+  broadcastSync();
+  broadcastChat('sys','↩️ Host Undo',`Claim by ${removed.name} for ${prizeId} was revoked.`);
+}
 
-      let mgTaps = 0, mgActive = false;
-      $("miniGameBtn").onclick = () => { mgTaps = 0; mgActive = true; $("miniGameScore").textContent = "Taps: 0"; $("miniGameStatus").textContent = "GO! 5s!"; $("miniGameModal").classList.add("open"); setTimeout(() => { mgActive = false; $("miniGameStatus").textContent = `+${Math.min(10, Math.floor(mgTaps / 3))} pts!`; updateStats({ pts: Math.min(10, Math.floor(mgTaps / 3)) }); }, 5000); };
-      $("tapGoldBtn").onclick = () => { if (mgActive) { mgTaps++; $("miniGameScore").textContent = `Taps: ${mgTaps}`; } };
-      $("closeMiniGameBtn").onclick = () => $("miniGameModal").classList.remove("open");
-      $("diceBtn").onclick = () => { const d = Math.floor(Math.random() * 6) + 1; showToast(`🎲 Lucky Dice Rolled: ${d}!`); broadcast({ type: "CHAT_MSG", name: "Dice", text: `🎲 Rolled ${d}!` }); };
-      $("consolationBtn").onclick = () => { const rem = []; for (let n = 1; n <= maxBalls; n++) if (!calledSet.has(n)) rem.push(n); if (!rem.length) return; const b = rem[Math.floor(Math.random() * rem.length)]; showToast(`🌟 Consolation Ball: ${b}!`); if (!Object.values(claims).includes(myName) && myTickets.some((g) => g.some((r) => r.includes(b)))) { updateStats({ pts: 25 }); showToast("🎉 Consolation Hit (+25 pts)!"); } $("consolationBtn").classList.add("hidden"); };
-      $("superOverBtn").onclick = () => { const pList = Object.entries(players); if (pList.length < 2) return showToast("Need 2+ players!"); const [, p1] = pList[0], [, p2] = pList[1], n1 = Math.floor(Math.random() * 90) + 1, n2 = Math.floor(Math.random() * 90) + 1; showToast(`⚡ Super-Over: ${p1.name}(${n1}) vs ${p2.name}(${n2}) → 🏆 ${n1 >= n2 ? p1.name : p2.name}!`); fireConfetti(); };
-      $("breakModeBtn").onclick = () => { clearInterval(autoDrawTimer); autoDrawTimer = null; $("autoDrawBtn").textContent = "⏱️ Auto: OFF"; $("breakOverlay").classList.add("show"); $("resumeBreakHostBtn").classList.remove("hidden"); broadcast({ type: "BREAK_STATE", on: true }); };
-      $("resumeBreakHostBtn").onclick = () => { $("breakOverlay").classList.remove("show"); broadcast({ type: "BREAK_STATE", on: false }); };
+function runBotChecks(){
+  const dSet=new Set(state.drawn);
+  Object.entries(state.players).forEach(([pid,p])=>{
+    if(!p.isBot) return;
+    state.prizes.forEach(pr=>{
+      if(state.claims[pr.id]) return;
+      const idx=(p.tickets||[]).findIndex(t=>verifyTicketPrize(t,pr.id,dSet));
+      if(idx>=0) setTimeout(()=>processClaim(pid,pr.id,idx,null),700);
+    });
+  });
+}
 
-      function triggerBogeyLockout() { if (powerUpsEnabled && hasBogeyShield) { hasBogeyShield = false; updateHostButtonsUI(); showToast("🛡️ Shield blocked Bogey!"); return; } if (!bogeyLockEnabled) return; bogeyLockedUntil = Date.now() + 10000; $("bogeyLockBadge").classList.remove("hidden"); clearInterval(bogeyTimerId); const tick = () => { const rem = Math.ceil((bogeyLockedUntil - Date.now()) / 1000); if (rem <= 0) { clearInterval(bogeyTimerId); $("bogeyLockBadge").classList.add("hidden"); renderClaimButtonsGrid(); } else $("bogeyCountdown").textContent = rem; }; tick(); bogeyTimerId = setInterval(tick, 500); renderClaimButtonsGrid(); }
-      const saveHostBackup = () => { if (isHost && roomCode) localStorage.setItem(HOST_BACKUP_KEY, JSON.stringify({ roomCode, roomPin, roomLocked, roundNumber, maxRounds, maxBalls, calledNumbers, enabledPrizes, customPrizeNames, customPatternCells, eventName, pinnedNotice, welcomeMsg, bogeyLockEnabled, manualVerifyEnabled, hardcoreManual, keepSameTickets, teamModeEnabled, autoNextEnabled, autoClaimEnabled, tieSplitEnabled, powerUpsEnabled, goldenBallEnabled, vipTicketEnabled, goldenLineEnabled, doubleDrawEnabled, suddenDeathEnabled, swapAt30Enabled, hotPotatoEnabled, speedEscEnabled, memoryFlashEnabled, graceEnabled, mysteryPrizeKey, ticketPrice, claims, claimUids, seriesScores, teamScores, aiBots, myTickets, myName, myAvatar, myTicketCount })); };
-      const buildSyncPayload = () => ({ type: "SYNC_STATE", roomCode, hasPin: Boolean(roomPin), roomLocked, roundNumber, maxRounds, maxBalls, gameStarted, calledNumbers, enabledPrizes, customPrizeNames, customPatternCells, eventName, pinnedNotice, bogeyLockEnabled, manualVerifyEnabled, hardcoreManual, teamModeEnabled, autoNextEnabled, autoClaimEnabled, tieSplitEnabled, powerUpsEnabled, goldenBallEnabled, vipTicketEnabled, goldenLineEnabled, goldenLineIdx, doubleDrawEnabled, suddenDeathEnabled, hotPotatoEnabled, hotPotatoHolder, memoryFlashEnabled, graceEnabled, mysteryPrizeKey, ticketPrice, claims, claimUids, seriesScores, teamScores, players, playerFullHouseLeft, auditLog });
-      const broadcast = (m) => clientConns.forEach((c) => { if (c && c.open) c.send(m); });
-      const broadcastSync = () => { saveHostBackup(); broadcast(buildSyncPayload()); };
+function hostRematch(keepSame){
+  if(!isHost) return;
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;document.getElementById('autoBtn').textContent='▶️ Auto (4s)';}
+  state.drawn=[]; state.claims={}; state.timeline=[]; state.halftimeAwarded=false;
+  if(!keepSame){
+    initMyTickets(myTickets.length);
+    state.players[myId].tickets=myTickets;
+    Object.values(state.players).forEach(p=>{if(p.isBot) p.tickets=[genTicket(),genTicket()];});
+  } else {
+    markedSet.clear();
+  }
+  broadcastSync();
+  broadcastChat('sys','🔄 Rematch',keepSame?'New round (same tickets)!':'New round (fresh tickets)!');
+}
 
-      function initBots(count) { aiBots = []; for (let i = 0; i < count; i++) { const uid = `bot_${i + 1}`, name = BOT_NAMES[i] || `Bot ${i + 1}`; aiBots.push({ uid, name, avatar: "🤖", tickets: [generateTambolaTicket()], team: i % 2 === 0 ? "alpha" :
+// === VOICE CALLER ===
+function speakCurrentBall(){if(state.drawn.length) speakNumber(state.drawn[state.drawn.length-1]);}
+function speakNumber(n){
+  if(audioMuted || !('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(String(n));
+    u.lang=state.settings.lang==='te'?'te-IN':state.settings.lang==='hi'?'hi-IN':'en-IN';
+    u.rate=1.05;
+    window.speechSynthesis.speak(u);
+  }catch{}
+}
+
+// === TICKET INTERACTION & FEATURE 3: NUMBER FINDER ===
+function markNumberLocally(n){
+  if(myTickets.some(t=>t.flat().includes(n))) markedSet.add(n);
+}
+function toggleCell(n){
+  if(!n) return;
+  if(markedSet.has(n)) markedSet.delete(n);
+  else {markedSet.add(n); playTone(520,0.06,'sine',0.08);}
+  renderTickets();
+}
+function findTicketNumber(val){
+  const n=parseInt(val,10);
+  document.querySelectorAll('.find-hit').forEach(el=>el.classList.remove('find-hit'));
+  if(!n || n<1 || n>90) return;
+  const idx=myTickets.findIndex(t=>t.flat().includes(n));
+  if(idx<0) return;
+  if(activeTab!=='all') {activeTab=idx; renderTickets();}
+  const el=document.getElementById(`tcell-${idx}-${n}`);
+  if(el){el.classList.add('find-hit'); el.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+
+// === CHAT & FEATURE 6: PLAYER-SIDE MUTE CHATTER ===
+function sendChat(preset){
+  const inp=document.getElementById('chatInput');
+  const text=(preset ?? inp.value).trim();
+  if(!text) return;
+  if(!preset) inp.value='';
+  const name=state.players[myId]?.name||'Me';
+  if(isHost) broadcastChat(myId,name,text);
+  else send(hostConn,{type:'CHAT',pid:myId,name,text});
+}
+function broadcastChat(pid,name,text){
+  broadcast({type:'CHAT',pid,name,text});
+  appendChat(pid,name,text);
+}
+function appendChat(pid,name,text){
+  if(pid!=='sys' && mutedPeers.has(pid)) return;
+  const box=document.getElementById('chatBox');
+  const div=document.createElement('div'); div.className='chat-msg';
+  if(pid==='sys') div.innerHTML=`<strong>${esc(name)}:</strong> ${esc(text)}`;
+  else div.innerHTML=`<span class="chat-sender" onclick="toggleMutePeer('${esc(pid)}','${esc(name)}')">${esc(name)}</span>: ${esc(text)}`;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+function toggleMutePeer(pid,name){
+  if(pid===myId) return;
+  if(mutedPeers.has(pid)) mutedPeers.delete(pid);
+  else mutedPeers.add(pid);
+  const bar=document.getElementById('mutedBar');
+  if(mutedPeers.size){bar.style.display='inline-flex'; bar.textContent=`🔇 Muted (${mutedPeers.size}) · Tap to clear`;}
+  else bar.style.display='none';
+  appendChat('sys','System',mutedPeers.has(pid)?`Muted ${name} locally.`:`Unmuted ${name}.`);
+}
+function clearMutes(){mutedPeers.clear(); document.getElementById('mutedBar').style.display='none';}
+
+function sendEmoji(emoji){
+  if(isHost) broadcastEmoji(myId,emoji);
+  else send(hostConn,{type:'EMOJI',pid:myId,emoji});
+}
+function broadcastEmoji(pid,emoji){broadcast({type:'EMOJI',pid,emoji}); showEmoji(pid,emoji);}
+function showEmoji(pid,emoji){
+  if(mutedPeers.has(pid)) return;
+  const d=document.createElement('div'); d.className='emoji-float'; d.textContent=emoji;
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),1400);
+}
+
+// === FEATURE 7: PRINTABLE CALLER MASTER SHEET (A4) ===
+function printMasterSheet(){
+  const pa=document.getElementById('printArea');
+  const dSet=new Set(state.drawn);
+  let gridHtml='';
+  for(let n=1;n<=90;n++) gridHtml+=`<div class="p-cell ${dSet.has(n)?'p-drawn':''}">${n}</div>`;
+  const rows=state.prizes.map(p=>{
+    const c=state.claims[p.id];
+    const w=c?c.map(x=>`${esc(x.name)} (#${x.ballNo})`).join(', '):'';
+    return `<tr><td>${esc(p.name)}</td><td>${p.pts}</td><td>${w}</td></tr>`;
+  }).join('');
+  pa.innerHTML=`<h2>Digital Tambola — Caller Master Sheet (${esc(state.roomCode||'Solo')})</h2>
+    <p>Drawn: ${state.drawn.length}/90 · Date: ${new Date().toLocaleDateString()}</p>
+    <div class="p-grid">${gridHtml}</div>
+    <table class="p-tbl"><thead><tr><th>Prize</th><th>Pts</th><th>Winner & Ball #</th></tr></thead><tbody>${rows}</tbody></table>
+    <p style="margin-top:16px"><strong>Round Notes:</strong> ______________________________________________________</p>`;
+  window.print();
+}
+
+// === FEATURE 8: VISUAL WINNER TIMELINE ===
+function openTimelineModal(){
+  const body=document.getElementById('timelineBody');
+  if(!state.timeline.length){
+    body.innerHTML='<p style="color:var(--muted)">No prizes or milestones unlocked yet.</p>';
+  } else {
+    body.innerHTML=`<div class="timeline">`+state.timeline.map(t=>`
+      <div class="tl-item">
+        <strong>Ball #${t.ballNo}</strong> → ${esc(t.prizeName)}<br/>
+        <span style="color:var(--accent);font-weight:700">${esc(t.winner)}</span> (+${t.pts} pts)
+      </div>`).join('')+`</div>`;
+  }
+  document.getElementById('timelineModal').classList.add('open');
+}
+
+// === RENDERING ===
+function onStateSync(){
+  if(autoMark) state.drawn.forEach(markNumberLocally);
+  renderAll();
+}
+function renderAll(){
+  renderCaller(); renderTickets(); renderBoard(); renderPrizes(); renderScores();
+}
+function renderCaller(){
+  const len=state.drawn.length, last=len?state.drawn[len-1]:'--';
+  if(!isRevealing){
+    document.getElementById('ballOrb').textContent=last;
+    document.getElementById('ballText').textContent=len?`Current Number: ${last}`:'Waiting for first ball...';
+  }
+  document.getElementById('ballCountText').textContent=`Drawn: ${len} / 90`+(state.halftimeAwarded?' · ⚡ #45 Awarded':'');
+  const l5=state.drawn.slice(-5).reverse();
+  document.getElementById('last5Box').innerHTML=l5.map(n=>`<div class="mini-ball">${n}</div>`).join('');
+}
+function renderTickets(){
+  const tabs=document.getElementById('ticketTabs'), wrap=document.getElementById('ticketsWrap');
+  if(!myTickets.length){tabs.innerHTML='';wrap.innerHTML='<p style="color:var(--muted)">Caller-Only Mode (0 tickets)</p>';return;}
+  tabs.innerHTML=`<button class="tab ${activeTab==='all'?'active':''}" onclick="activeTab='all';renderTickets()">All (${myTickets.length})</button>`+
+    myTickets.map((_,i)=>`<button class="tab ${activeTab===i?'active':''}" onclick="activeTab=${i};renderTickets()">T${i+1}</button>`).join('');
+  const dSet=new Set(state.drawn);
+  const indices=activeTab==='all'?myTickets.map((_,i)=>i):[activeTab];
+  wrap.innerHTML=indices.map(i=>{
+    const t=myTickets[i], nums=t.flat().filter(n=>n>0);
+    const rem=nums.filter(n=>!dSet.has(n)).length;
+    const cells=t.flat().map(n=>n===0?'<div class="tcell empty"></div>':
+      `<div id="tcell-${i}-${n}" class="tcell ${markedSet.has(n)?'marked':''}" onclick="toggleCell(${n})">${markedSet.has(n)&&dabberEmoji?dabberEmoji:n}</div>`).join('');
+    return `<div class="ticket ${rem===1?'one-away':''}">
+      <div class="t-head"><span>🎫 Ticket #${i+1}</span><span>${rem===1?'🔥 1 Left!':rem===0?'🎉 FULL!':rem+' left'}</span></div>
+      <div class="t-grid">${cells}</div>
+    </div>`;
+  }).join('');
+}
+function renderBoard(){
+  const dSet=new Set(state.drawn), last=state.drawn[state.drawn.length-1];
+  const remOnly=document.getElementById('remOnlyChk').checked;
+  let html='';
+  for(let n=1;n<=90;n++){
+    const dr=dSet.has(n);
+    html+=`<div class="mcell ${dr?'drawn':''} ${n===last?'latest':''} ${remOnly&&dr?'dim':''}">${n}</div>`;
+  }
+  document.getElementById('masterBoard').innerHTML=html;
+}
+function renderPrizes(){
+  document.getElementById('prizesList').innerHTML=state.prizes.map(p=>{
+    const cl=state.claims[p.id];
+    const wonHtml=cl?cl.map((c,idx)=>`<span>🏆 ${esc(c.name)} (#${c.ballNo}) ${isHost?`<button class="btn btn-danger btn-sm" onclick="revokeClaim('${p.id}',${idx})">↩️ Undo</button>`:''}</span>`).join(' '):'';
+    return `<div class="prize-item ${cl?'won':''}">
+      <div><strong>${esc(p.name)}</strong> <small style="color:var(--muted)">(${p.pts} pts)</small><br/><small>${wonHtml||'Unclaimed'}</small></div>
+      ${cl?'':`<button class="btn btn-sm" onclick="claimPrize('${p.id}')">Claim</button>`}
+    </div>`;
+  }).join('');
+}
+function renderScores(){
+  const arr=Object.entries(state.scores).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('scoreList').innerHTML=arr.map(([pid,sc],i)=>
+    `<div class="row" style="justify-content:space-between;padding:3px 0">${i+1}. ${esc(state.players[pid]?.name||pid)} <strong>${sc} pts</strong></div>`
+  ).join('');
+}
+</script>
+</body>
+</html>

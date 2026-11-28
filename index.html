@@ -9,7 +9,7 @@
 <style>
   :root{
     --bg:#faf6ee;--card:#ffffff;--ink:#1f2937;--muted:#6b7280;--accent:#d97706;--accent2:#b45309;
-    --border:#e5dcc8;--cell:#fffdf8;--marked:#16a34a;--marked-ink:#fff;--danger:#dc2626;--gold:#f59e0b;
+    --border:#e5dcc8;--cell:#fffdf8;--marked:#16a34a;--marked-ink:#fff;--danger:#dc2626;--gold:#f59e0b;--wa:#16a34a;
   }
   [data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--ink:#f8fafc;--muted:#94a3b8;--accent:#f59e0b;--accent2:#d97706;--border:#334155;--cell:#0f172a;--marked:#22c55e;}
   [data-theme="casino"]{--bg:#062c1b;--card:#0b3d26;--ink:#fef3c7;--muted:#a7f3d0;--accent:#fbbf24;--accent2:#f59e0b;--border:#14532d;--cell:#052e16;--marked:#eab308;--marked-ink:#111827;}
@@ -26,6 +26,7 @@
   .btn:active{transform:scale(.97);}
   .btn:disabled{opacity:.5;cursor:not-allowed;}
   .btn-sec{background:var(--bg);color:var(--ink);border:1px solid var(--border);}
+  .btn-wa{background:var(--wa);color:#fff;}
   .btn-danger{background:var(--danger);color:#fff;}
   .btn-sm{padding:5px 9px;font-size:.8rem;border-radius:8px;}
   .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;}
@@ -36,20 +37,17 @@
   .field label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px;}
   .field input,.field select{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);}
   .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
-  /* Caller Orb */
   .caller-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
   .orb{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fde68a,var(--accent));color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.2);flex-shrink:0;}
   .orb.suspense{animation:spinPulse .45s infinite alternate;background:radial-gradient(circle at 30% 30%,#c084fc,#6366f1);}
   @keyframes spinPulse{from{transform:scale(.94) rotate(-8deg);}to{transform:scale(1.06) rotate(8deg);}}
   .last5{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
   .mini-ball{width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;}
-  /* Master Board */
   .board{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;}
   .mcell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:.78rem;font-weight:700;background:var(--cell);border:1px solid var(--border);color:var(--muted);}
   .mcell.drawn{background:var(--accent);color:#fff;border-color:var(--accent2);}
   .mcell.latest{outline:3px solid var(--gold);transform:scale(1.06);}
   .mcell.dim{opacity:.22;}
-  /* Tickets */
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
   .tab{padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:.82rem;font-weight:700;cursor:pointer;}
   .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
@@ -62,23 +60,19 @@
   .tcell.marked{background:var(--marked);color:var(--marked-ink);border-color:var(--marked);}
   .tcell.find-hit{animation:findPulse 1s ease-in-out 3;outline:3px solid #3b82f6;z-index:2;}
   @keyframes findPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.14);}}
-  /* Prizes & Claims */
   .prize-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:10px;border:1px solid var(--border);background:var(--bg);margin-bottom:6px;font-size:.85rem;}
   .prize-item.won{border-color:var(--marked);}
-  /* Chat */
   .chat-box{height:170px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--bg);margin-bottom:6px;font-size:.84rem;}
   .chat-msg{margin-bottom:4px;}
   .chat-sender{font-weight:800;cursor:pointer;text-decoration:underline dotted;}
   .emoji-float{position:fixed;bottom:70px;right:18px;font-size:2rem;pointer-events:none;animation:floatUp 1.4s forwards;z-index:99;}
   @keyframes floatUp{0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(-90px) scale(1.3);}}
-  /* Modal & Timeline */
   .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:100;}
   .modal-bg.open{display:flex;}
   .modal{background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:540px;width:100%;max-height:86vh;overflow-y:auto;padding:16px;}
   .timeline{border-left:3px solid var(--accent);padding-left:14px;margin:10px 0;}
   .tl-item{position:relative;margin-bottom:12px;font-size:.88rem;}
   .tl-item::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);position:absolute;left:-20px;top:5px;}
-  /* Print Area */
   #printArea{display:none;}
   @media print{
     body>*:not(#printArea){display:none !important;}
@@ -97,7 +91,8 @@
   <div class="topbar">
     <div class="brand">🎱 Digital Tambola <span class="pill">V25</span></div>
     <div class="row">
-      <span id="roomBadge" class="pill" style="display:none"></span>
+      <span id="roomBadge" class="pill" style="display:none;cursor:pointer" title="Click to copy" onclick="copyRoomCode()"></span>
+      <button id="waInviteBtn" class="btn btn-wa btn-sm" style="display:none" onclick="shareWhatsAppInvite()">📲 WhatsApp Invite</button>
       <select id="themeSel" class="btn-sec btn-sm" onchange="setTheme(this.value)">
         <option value="cream">☀️ Cream</option>
         <option value="dark">🌙 Dark</option>
@@ -173,7 +168,6 @@
           </div>
         </div>
 
-        <!-- TICKET TOOLS: FINDER + DABBER + AUTO-MARK -->
         <div class="card">
           <div class="row" style="justify-content:space-between;margin-bottom:8px">
             <div class="row">
@@ -202,7 +196,10 @@
         <div class="card">
           <div class="row" style="justify-content:space-between;margin-bottom:6px">
             <strong>🏆 Prizes & Claims</strong>
-            <button class="btn btn-sec btn-sm" onclick="openTimelineModal()">⏳ Timeline</button>
+            <div class="row">
+              <button class="btn btn-wa btn-sm" onclick="shareWhatsAppResults()">📲 Share Results</button>
+              <button class="btn btn-sec btn-sm" onclick="openTimelineModal()">⏳ Timeline</button>
+            </div>
           </div>
           <div id="prizesList"></div>
         </div>
@@ -240,7 +237,10 @@
   <div class="modal">
     <div class="row" style="justify-content:space-between;margin-bottom:8px">
       <h3 style="margin:0">⏳ Round Winner Timeline</h3>
-      <button class="btn btn-sec btn-sm" onclick="document.getElementById('timelineModal').classList.remove('open')">✕</button>
+      <div class="row">
+        <button class="btn btn-wa btn-sm" onclick="shareWhatsAppResults()">📲 WhatsApp</button>
+        <button class="btn btn-sec btn-sm" onclick="document.getElementById('timelineModal').classList.remove('open')">✕</button>
+      </div>
     </div>
     <div id="timelineBody"></div>
   </div>
@@ -250,7 +250,6 @@
 <div id="printArea"></div>
 
 <script>
-// === UTILITIES ===
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let actx = null, audioMuted = false;
 function ensureAudio(){
@@ -280,7 +279,6 @@ function playDrumroll(ms=1450){
 function playFanfare(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.2,'triangle',0.16),i*90)); }
 function playBogey(){ playTone(180,0.3,'sawtooth',0.14); }
 
-// === TAMBOLA 9x3 TICKET GENERATOR (GUARANTEED VALID) ===
 function genTicket(){
   const cols=Array(9).fill(1); let rem=6;
   while(rem>0){const i=Math.floor(Math.random()*9); if(cols[i]<3){cols[i]++;rem--;}}
@@ -309,7 +307,6 @@ function genTicket(){
   return grid;
 }
 
-// === GAME STATE ===
 const PRIZE_DEFS = [
   {id:'jaldi5', name:'⚡ Jaldi 5', pts:20},
   {id:'top', name:'⬆️ Top Line', pts:25},
@@ -337,9 +334,28 @@ function setTheme(t){document.documentElement.setAttribute('data-theme',t==='cre
 function setLang(l){state.settings.lang=l; if(isHost) broadcastSync();}
 function toggleMuteAudio(){audioMuted=!audioMuted; document.getElementById('audioBtn').textContent=audioMuted?'🔇':'🔊';}
 function toggleSetting(k,v){state.settings[k]=v; if(isHost) broadcastSync();}
-
-// === PEERJS & ROOM SETUP ===
 function makeCode(){return 'TMB-'+Math.floor(1000+Math.random()*9000);}
+
+// === WHATSAPP SHARE & COPY ===
+function copyRoomCode(){
+  if(!isOnline || !state.roomCode) return;
+  navigator.clipboard?.writeText(state.roomCode);
+  appendChat('sys','📋 Copied',`Room code ${state.roomCode} copied!`);
+}
+function shareWhatsAppInvite(){
+  const hostName=state.players[myId]?.name||'Host';
+  const msg=`🎱 *Digital Tambola V25* 🎉\n${hostName} invited you to play!\n\n🔑 *Room Code:* ${state.roomCode}\nOpen the Tambola HTML file → Enter your name → Paste the Room Code & tap *Join Room*!`;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+function shareWhatsAppResults(){
+  const scores=Object.entries(state.scores).sort((a,b)=>b[1]-a[1])
+    .map(([pid,sc],i)=>`${i+1}. ${state.players[pid]?.name||pid} — *${sc} pts*`).join('\n');
+  const tl=state.timeline.length
+    ? state.timeline.map(t=>`• Ball #${t.ballNo} → ${t.prizeName}: *${t.winner}* (+${t.pts})`).join('\n')
+    : '• No prizes claimed yet';
+  const msg=`🎱 *Digital Tambola Results* (${state.roomCode||'Solo'})\nDrawn: ${state.drawn.length}/90\n\n⏳ *Winner Timeline:*\n${tl}\n\n🏅 *Scoreboard:*\n${scores}`;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
 
 function hostRoom(online){
   isHost=true; isOnline=online;
@@ -398,11 +414,7 @@ function joinRoom(){
 
 function send(c,msg){if(c && c.open) c.send(msg);}
 function broadcast(msg){conns.forEach(c=>send(c,msg));}
-function broadcastSync(){
-  // Sync without heavy private fields if needed; here public state is compact
-  broadcast({type:'SYNC', state});
-  onStateSync();
-}
+function broadcastSync(){broadcast({type:'SYNC', state}); onStateSync();}
 
 function handleHostMsg(c,d){
   if(d.type==='JOIN'){
@@ -431,11 +443,11 @@ function enterGame(){
   document.getElementById('hostPanel').style.display=isHost?'block':'none';
   const rb=document.getElementById('roomBadge');
   rb.style.display='inline-flex';
-  rb.textContent=isOnline?`Room: ${state.roomCode}`:'🤖 Solo / Offline';
+  rb.textContent=isOnline?`Room: ${state.roomCode} 📋`:'🤖 Solo / Offline';
+  document.getElementById('waInviteBtn').style.display=isOnline?'inline-flex':'none';
   renderAll();
 }
 
-// === BALL DRAWING & MYSTERY REVEAL ===
 function hostDrawBall(){
   if(!isHost || isRevealing || state.drawn.length>=90) return;
   const drawnSet=new Set(state.drawn), pool=[];
@@ -483,7 +495,6 @@ function toggleAutoDraw(){
   },4200);
 }
 
-// === FEATURE 4: HALF-TIME BALL #45 JACKPOT ===
 function checkHalftimeJackpot(){
   if(!state.settings.halftimeBonus || state.halftimeAwarded || state.drawn.length!==45) return;
   state.halftimeAwarded=true;
@@ -506,7 +517,6 @@ function checkHalftimeJackpot(){
   }
 }
 
-// === PRIZE VERIFICATION & HOST UNDO CLAIM ===
 function verifyTicketPrize(ticket, prizeId, dSet){
   const nums=ticket.flat().filter(n=>n>0);
   const hit=n=>dSet.has(n);
@@ -518,7 +528,7 @@ function verifyTicketPrize(ticket, prizeId, dSet){
     const r0=ticket[0].filter(n=>n>0), r2=ticket[2].filter(n=>n>0);
     return hit(r0[0])&&hit(r0[r0.length-1])&&hit(r2[0])&&hit(r2[r2.length-1]);
   }
-  if(prizeId==='bookends'){ // Feature 5: First & Last
+  if(prizeId==='bookends'){
     const lo=Math.min(...nums), hi=Math.max(...nums);
     return hit(lo)&&hit(hi);
   }
@@ -531,10 +541,7 @@ function claimPrize(prizeId){
   if(!myTickets.length){alert('Caller-only mode has no tickets.');return;}
   const dSet=new Set(state.drawn);
   const idx=myTickets.findIndex(t=>verifyTicketPrize(t,prizeId,dSet));
-  if(idx<0){
-    triggerBogey('❌ Bogey! Ticket does not qualify yet (10s cooldown).');
-    return;
-  }
+  if(idx<0){triggerBogey('❌ Bogey! Ticket does not qualify yet (10s cooldown).');return;}
   if(isHost) processClaim(myId,prizeId,idx,null);
   else send(hostConn,{type:'CLAIM', pid:myId, prizeId, ticketIdx:idx});
 }
@@ -558,7 +565,7 @@ function processClaim(pid, prizeId, tIdx, conn){
   }
   const existing=state.claims[prizeId]||[];
   if(existing.some(c=>c.pid===pid)) return;
-  if(existing.length && existing[0].ballNo!==state.drawn.length) return; // Already won on earlier ball
+  if(existing.length && existing[0].ballNo!==state.drawn.length) return;
 
   const pts=pObj.pts;
   state.claims[prizeId]=[...existing,{pid, name:pData.name, ballNo:state.drawn.length, pts}];
@@ -570,7 +577,6 @@ function processClaim(pid, prizeId, tIdx, conn){
   try{confetti({particleCount:90,spread:70});}catch{}
 }
 
-// Feature 2: Host Undo Claim
 function revokeClaim(prizeId, claimIdx){
   if(!isHost) return;
   const list=state.claims[prizeId];
@@ -611,7 +617,6 @@ function hostRematch(keepSame){
   broadcastChat('sys','🔄 Rematch',keepSame?'New round (same tickets)!':'New round (fresh tickets)!');
 }
 
-// === VOICE CALLER ===
 function speakCurrentBall(){if(state.drawn.length) speakNumber(state.drawn[state.drawn.length-1]);}
 function speakNumber(n){
   if(audioMuted || !('speechSynthesis' in window)) return;
@@ -624,7 +629,6 @@ function speakNumber(n){
   }catch{}
 }
 
-// === TICKET INTERACTION & FEATURE 3: NUMBER FINDER ===
 function markNumberLocally(n){
   if(myTickets.some(t=>t.flat().includes(n))) markedSet.add(n);
 }
@@ -645,7 +649,6 @@ function findTicketNumber(val){
   if(el){el.classList.add('find-hit'); el.scrollIntoView({behavior:'smooth',block:'center'});}
 }
 
-// === CHAT & FEATURE 6: PLAYER-SIDE MUTE CHATTER ===
 function sendChat(preset){
   const inp=document.getElementById('chatInput');
   const text=(preset ?? inp.value).trim();
@@ -655,10 +658,7 @@ function sendChat(preset){
   if(isHost) broadcastChat(myId,name,text);
   else send(hostConn,{type:'CHAT',pid:myId,name,text});
 }
-function broadcastChat(pid,name,text){
-  broadcast({type:'CHAT',pid,name,text});
-  appendChat(pid,name,text);
-}
+function broadcastChat(pid,name,text){broadcast({type:'CHAT',pid,name,text}); appendChat(pid,name,text);}
 function appendChat(pid,name,text){
   if(pid!=='sys' && mutedPeers.has(pid)) return;
   const box=document.getElementById('chatBox');
@@ -691,7 +691,6 @@ function showEmoji(pid,emoji){
   setTimeout(()=>d.remove(),1400);
 }
 
-// === FEATURE 7: PRINTABLE CALLER MASTER SHEET (A4) ===
 function printMasterSheet(){
   const pa=document.getElementById('printArea');
   const dSet=new Set(state.drawn);
@@ -710,7 +709,6 @@ function printMasterSheet(){
   window.print();
 }
 
-// === FEATURE 8: VISUAL WINNER TIMELINE ===
 function openTimelineModal(){
   const body=document.getElementById('timelineBody');
   if(!state.timeline.length){
@@ -725,14 +723,11 @@ function openTimelineModal(){
   document.getElementById('timelineModal').classList.add('open');
 }
 
-// === RENDERING ===
 function onStateSync(){
   if(autoMark) state.drawn.forEach(markNumberLocally);
   renderAll();
 }
-function renderAll(){
-  renderCaller(); renderTickets(); renderBoard(); renderPrizes(); renderScores();
-}
+function renderAll(){renderCaller(); renderTickets(); renderBoard(); renderPrizes(); renderScores();}
 function renderCaller(){
   const len=state.drawn.length, last=len?state.drawn[len-1]:'--';
   if(!isRevealing){
